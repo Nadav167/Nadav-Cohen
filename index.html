@@ -2,247 +2,426 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nadav Cohen – Software Engineering Student</title>
-<meta name="description" content="Nadav Cohen, software engineering student at the Technion. Projects: Ma Roim, Pitron Shetach and BoredGames.">
+<meta name="description" content="Nadav Cohen, software engineering student at the Technion. Projects: Momentum, Force, Pitron Shetach, Ma Roim and BoredGames.">
 <meta property="og:title" content="Nadav Cohen – Software Engineering Student">
-<meta property="og:description" content="Three products I built and shipped, with trailers.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181b'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23f2f4f3' text-anchor='middle'%3ENC%3C/text%3E%3C/svg%3E">
+<meta property="og:description" content="Apps I built and shipped, each with a trailer.">
+<meta name="theme-color" content="#e7e9ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23f2f4f3' text-anchor='middle'%3ENC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f2f4f3;
-    --ink: #14181b;
-    --muted: #5e676c;
-    --line: #d3d9dc;
+    --paper: #e7e9ee;
+    --ink: #15171c;
+    --muted: #555c68;
+    --line: #c9ced8;
     --focus: #2b4bd8;
+    --display: Unbounded, Rubik, system-ui, sans-serif;
+    --body: Rubik, system-ui, sans-serif;
+    --bg: var(--paper);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
   body {
     margin: 0;
-    background: var(--paper);
+    background: var(--bg);
     color: var(--ink);
-    font: 400 18px/1.6 Rubik, system-ui, sans-serif;
+    font: 400 18px/1.6 var(--body);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  img { display: block; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* ---------- top ---------- */
+  /* ---------- hero: a home screen with my apps on it ---------- */
+  /* the home screen stays put while you scroll the runway under it, so Momentum's icon can open in place */
+  .home { position: relative; height: calc(100svh + 100vh); }
+  .hero {
+    position: sticky; top: 0; isolation: isolate; overflow: hidden;
+    height: 100svh; min-height: 560px; display: flex; flex-direction: column;
+    background: var(--paper); color: var(--ink);
+  }
+  .screen > .wrap { width: 100%; }
+  /* the projects start under the last screen of the runway, so the opened app hands over to Momentum's section in place */
+  .home + .launch + main { margin-top: -100svh; }
+  .screen { flex: 1; display: flex; flex-direction: column; transform-origin: 50% 85%; will-change: transform, filter, opacity; }
+  /* the wallpaper: soft light in the colors of the five apps */
+  .wallpaper { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .wallpaper i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .6; animation: drift 18s ease-in-out infinite alternate; }
+  .wallpaper i:nth-child(2) { animation-duration: 23s; animation-delay: -6s; }
+  .wallpaper i:nth-child(3) { animation-duration: 20s; animation-delay: -11s; }
+  .wallpaper i:nth-child(4) { animation-duration: 26s; animation-delay: -3s; }
+  .wallpaper i:nth-child(5) { animation-duration: 21s; animation-delay: -14s; }
+  @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6vw, -4vw) scale(1.12); } 100% { transform: translate(-4vw, 3vw) scale(.94); } }
+  .wallpaper i:nth-child(1) { width: 46vw; height: 46vw; left: -8vw; bottom: -18vw; background: #e4572e; }
+  .wallpaper i:nth-child(2) { width: 38vw; height: 38vw; left: 26vw; bottom: -22vw; background: #4a83ff; opacity: .45; }
+  .wallpaper i:nth-child(3) { width: 34vw; height: 34vw; right: 14vw; bottom: -16vw; background: #2f7d5a; opacity: .4; }
+  .wallpaper i:nth-child(4) { width: 30vw; height: 30vw; right: -8vw; bottom: -6vw; background: #ffb547; }
+  .wallpaper i:nth-child(5) { width: 26vw; height: 26vw; right: -6vw; top: -10vw; background: #6b5cff; opacity: .28; }
+
   .top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 16px; }
-  .top nav { display: flex; gap: 22px; }
+  .top nav { display: flex; gap: 24px; }
   .top a { text-decoration: none; color: var(--muted); }
   .top a:hover { color: var(--ink); }
-  .mark { font-weight: 700; color: var(--ink) !important; }
+  .mark { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--ink) !important; }
+  .mark img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
 
-  /* ---------- hero ---------- */
-  .hero { padding: 64px 0 88px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: end; }
-  .name-row { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); margin-bottom: 28px; }
-  .name-row h1 { margin: 0 !important; }
-  .avatar { width: clamp(104px, 17vw, 220px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; }
+  .intro { flex: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: end; padding: 48px 28px 56px; }
   .hero h1 {
-    font-weight: 800;
-    font-size: clamp(56px, 10vw, 128px);
-    line-height: .9;
-    letter-spacing: -0.045em;
-    margin: 0 0 28px;
+    font: 800 clamp(54px, 9.4vw, 136px)/.86 var(--display);
+    letter-spacing: -0.055em; margin: 0 0 30px;
   }
-  .hero .role { font-size: 22px; line-height: 1.4; margin: 0; max-width: 30ch; }
-  .about p { margin: 0 0 16px; max-width: 46ch; color: #2c3338; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .role { font-size: 22px; line-height: 1.4; margin: 0; max-width: 28ch; }
+  .about p { margin: 0 0 16px; max-width: 46ch; color: #2c3139; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 12px 20px; border-radius: 999px;
-    font: 500 16px/1 Rubik, sans-serif; text-decoration: none;
-    border: 1.5px solid var(--ink);
+    font: 500 16px/1 var(--body); text-decoration: none;
+    border: 1.5px solid currentColor;
   }
-  .btn.solid { background: var(--ink); color: var(--paper); }
-  .btn:hover { background: var(--ink); color: var(--paper); }
-  .btn.solid:hover { background: #2c3338; }
+  .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: #2c3139; }
 
-  /* ---------- projects: each one takes its own product's colors ---------- */
-  .project { padding: 96px 0; color: var(--fg); background: var(--bg); }
-  /* With JS on, the whole page shares one set of colors that blends from project to project as you scroll */
+  /* the dock: big in the hero, small and fixed once you are inside an app */
+  .dock-row { display: flex; justify-content: center; padding: 0 16px max(28px, env(safe-area-inset-bottom)); }
+  .dock {
+    display: flex; gap: clamp(10px, 2.2vw, 26px); padding: clamp(12px, 1.6vw, 18px);
+    border-radius: clamp(28px, 3.4vw, 40px);
+    background: rgb(255 255 255 / .34);
+    backdrop-filter: blur(22px) saturate(1.8); -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), inset 0 -1px 0 rgb(255 255 255 / .15), 0 20px 50px -20px rgb(20 24 40 / .35);
+    border: 1px solid rgb(255 255 255 / .45);
+    list-style: none; margin: 0;
+  }
+  .dock a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; position: relative; }
+  .dock img { width: clamp(58px, 8.4vw, 104px); height: auto; aspect-ratio: 1; border-radius: 23%; box-shadow: 0 6px 18px -8px rgb(0 0 0 / .45); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .dock a:hover img { transform: translateY(-6px) scale(1.04); }
+  .dock .soon img { filter: saturate(.55); opacity: .8; }
+  /* the icons land one after another when the page opens */
+  #dock li { animation: land .7s cubic-bezier(.2,1.5,.4,1) both; }
+  #dock li:nth-child(2) { animation-delay: .08s; } #dock li:nth-child(3) { animation-delay: .16s; } #dock li:nth-child(4) { animation-delay: .24s; } #dock li:nth-child(5) { animation-delay: .32s; }
+  @keyframes land { from { opacity: 0; transform: translateY(40px) scale(.6); } }
+  #dock { animation: rise .6s cubic-bezier(.2,1.2,.4,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+  .dock .soon::after { content: "soon"; position: absolute; top: -8px; right: -10px; font-size: 11px; font-weight: 700; background: var(--ink); color: var(--paper); padding: 3px 7px; border-radius: 99px; }
+  .dock span { white-space: nowrap; }
+
+  /* the app opening: Momentum's icon grows until it fills the screen */
+  .launch { position: fixed; z-index: 30; left: 0; top: 0; background: #e4572e; pointer-events: none; display: none; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(80 20 0 / .45); }
+  .launch img { position: absolute; left: 50%; top: 50%; width: 64%; max-width: 220px; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 23%; }
+
+  .minidock {
+    position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+    transform: translate(-50%, 160%); transition: transform .45s cubic-bezier(.2,1.2,.4,1);
+    gap: 8px; padding: 8px; border-radius: 24px;
+    background: rgb(255 255 255 / .16); border-color: rgb(255 255 255 / .28);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 16px 40px -14px rgb(0 0 0 / .6);
+  }
+  .minidock.on { transform: translate(-50%, 0); }
+  .minidock img { width: 44px; border-radius: 11px; box-shadow: none; }
+  .minidock a:hover img { transform: translateY(-3px); }
+  .minidock a[aria-current="true"]::before { content: ""; position: absolute; bottom: -5px; width: 5px; height: 5px; border-radius: 50%; background: var(--g-fg, #fff); }
+  .minidock .soon::after { display: none; }
+
+  /* ---------- projects: each one is a full-bleed screen in its app's own colors ---------- */
+  main { position: relative; z-index: 2; }
+  .project { padding: 120px 0 128px; color: var(--fg); background: var(--bg); }
+  .project.momentum { --bg: #e4572e; --fg: #fffaf3; --soft: #ffe0d2; --acc: #fffaf3; --rule: #f07a56; }
+  .project.force    { --bg: #0a0b0e; --fg: #f3f1ec; --soft: #9aa0ab; --acc: #ff6a45; --rule: #23262e; }
+  .project.pitron   { --bg: #1f4d3a; --fg: #fbf8ef; --soft: #c4d6c9; --acc: #a8d8bc; --rule: #2f6650; }
+  .project.ma-roim  { --bg: #100d0a; --fg: #f4ede4; --soft: #b9ab98; --acc: #ffb547; --rule: #2e261d; }
+  .project.bored    { --bg: #1b1d48; --fg: #ffffff; --soft: #c3c5ef; --acc: #ffd84d; --rule: #2e3170; }
+  /* with the script on, the page itself carries the color, so sections are see-through */
   html.morph .project { background: transparent; }
-  html:not(.morph) .project.ma-roim { --bg: #100d0a; --fg: #f4ede4; --soft: #b9ab98; --acc: #ffb547; --rule: #2e261d; }
-  html:not(.morph) .project.pitron  { --bg: #1f4d3a; --fg: #fbf8ef; --soft: #c4d6c9; --acc: #a8d8bc; --rule: #2f6650; }
-  html:not(.morph) .project.bored   { --bg: #1b1d48; --fg: #ffffff; --soft: #c3c5ef; --acc: #ffd84d; --rule: #2e3170; }
 
-  .p-head { display: flex; align-items: center; gap: 18px; margin-bottom: 36px; }
-  .p-head img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
-  .p-head h2 { margin: 0; font-size: clamp(34px, 5vw, 52px); line-height: 1; letter-spacing: -0.03em; font-weight: 800; }
-  .p-head h2 span { font-weight: 500; color: var(--soft); margin-inline-start: 12px; font-size: .6em; letter-spacing: 0; }
-  .p-head .tag { margin-inline-start: auto; border: 1.5px solid var(--acc); color: var(--acc); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .p-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; margin-bottom: 40px; }
+  .p-head img { width: 76px; height: 76px; border-radius: 23%; }
+  .p-head h2 { margin: 0; font: 800 clamp(38px, 6.6vw, 88px)/.95 var(--display); letter-spacing: -0.05em; }
+  .p-head .he { display: block; font: 500 clamp(18px, 2vw, 24px)/1.2 var(--body); letter-spacing: 0; color: var(--soft); margin-top: 10px; }
+  .tag { border: 1.5px solid var(--acc); color: var(--acc); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; white-space: nowrap; }
 
-  .p-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
-
-  .screen { position: relative; }
+  .screen { margin-bottom: 52px; }
   .frame {
-    aspect-ratio: 16 / 9; width: 100%;
-    border-radius: 14px; overflow: hidden;
-    background: #000; box-shadow: 0 0 0 1px var(--rule);
+    position: relative; aspect-ratio: 16 / 9; width: 100%;
+    border-radius: 22px; overflow: hidden; background: #000;
+    box-shadow: 0 40px 90px -40px rgb(0 0 0 / .7);
   }
   .frame video { width: 100%; height: 100%; display: block; background: #000; }
-  .placeholder {
-    width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
-    background: var(--rule); color: var(--soft); font-size: 16px; padding: 24px;
+  .sound {
+    position: absolute; left: 18px; top: 18px; z-index: 1;
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px;
+    font: 500 15px/1 var(--body); color: #fff; cursor: pointer;
+    background: rgb(20 20 24 / .42); border: 1px solid rgb(255 255 255 / .3);
+    backdrop-filter: blur(14px) saturate(1.6); -webkit-backdrop-filter: blur(14px) saturate(1.6);
   }
+  .sound:hover { background: rgb(20 20 24 / .6); }
+  .sound svg { width: 18px; height: 18px; }
+  .placeholder { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; background: var(--rule); color: var(--soft); padding: 24px; }
   .placeholder a { color: var(--acc); }
   .lang { display: flex; gap: 6px; margin-top: 14px; }
   .lang button {
-    font: 500 14px/1 Rubik, sans-serif; color: var(--soft);
+    font: 500 14px/1 var(--body); color: var(--soft);
     background: transparent; border: 1.5px solid var(--rule); border-radius: 999px;
     padding: 8px 14px; cursor: pointer;
   }
-  .lang button[aria-pressed="true"] { color: var(--bg); background: var(--acc); border-color: var(--acc); }
+  .lang button[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
 
-  .p-text .lede { font-size: 21px; line-height: 1.45; margin: 0 0 22px; }
-  .p-text ul { margin: 0 0 26px; padding: 0; list-style: none; }
-  .p-text li { padding: 10px 0; border-top: 1px solid var(--rule); color: var(--soft); font-size: 16px; line-height: 1.5; }
-  .p-text li strong { color: var(--fg); font-weight: 500; }
-  .stack { font-size: 15px; color: var(--soft); margin: 0 0 24px; }
+  .p-body { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: start; }
+  .lede { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.38; margin: 0 0 30px; max-width: 30ch; }
+  .p-body ul { margin: 0; padding: 0; list-style: none; }
+  .points li { padding: 14px 0; border-top: 1px solid var(--rule); color: var(--soft); font-size: 16px; line-height: 1.5; }
+  .points li:last-child { border-bottom: 1px solid var(--rule); }
+  .points li strong { color: var(--fg); font-weight: 500; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px !important; }
+  .stack li { padding: 5px 11px; border-radius: 8px; background: var(--rule); color: var(--fg); font-size: 14px; }
   .p-links { display: flex; gap: 12px; flex-wrap: wrap; }
   .p-links a {
-    padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px;
+    padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 16px;
     border: 1.5px solid var(--acc); color: var(--acc);
   }
   .p-links a.go { background: var(--acc); color: var(--bg); }
   .p-links a:hover { filter: brightness(1.12); }
-  .project :focus-visible { outline-color: var(--acc); }
+  .project :focus-visible { outline-color: var(--fg); }
 
   /* ---------- contact ---------- */
-  .contact { padding: 96px 0 72px; }
-  .contact h2 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1; margin: 0 0 18px; font-weight: 800; }
+  .contact { padding: 120px 0 80px; }
+  .contact h2 { font: 800 clamp(40px, 6.6vw, 88px)/.95 var(--display); letter-spacing: -0.05em; margin: 0 0 22px; }
   .contact p { color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
-  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 110px; color: var(--muted); font-size: 14px; }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     body { font-size: 17px; }
-    .hero { grid-template-columns: 1fr; gap: 32px; padding: 32px 0 64px; }
-    .p-grid { grid-template-columns: 1fr; gap: 32px; }
-    .project { padding: 64px 0; }
-    .p-head { flex-wrap: wrap; }
-    .p-head .tag { margin-inline-start: 0; }
+    .wrap { padding: 0 20px; }
+    .intro { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px 36px; }
+    .p-body { grid-template-columns: 1fr; gap: 32px; }
+    .project { padding: 84px 0 96px; }
+    .p-head { grid-template-columns: auto 1fr; gap: 16px; }
+    .p-head img { width: 60px; height: 60px; }
+    .p-head .tag { grid-column: 1 / -1; justify-self: start; }
     .top nav a:not(.cv) { display: none; }
+    .dock span { font-size: 12px; }
+    .frame { border-radius: 14px; }
+    .sound { left: 10px; top: 10px; padding: 8px 12px; font-size: 14px; }
   }
-  @media (max-width: 420px) {
-    .wrap { padding: 0 16px; }
-    .p-head h2 span { display: block; margin: 6px 0 0; }
+  @media (max-width: 560px) {
+    /* the whole home screen has to fit one phone screen; the projects below tell the rest */
+    .about p + p { display: none; }
+    .hero h1 { margin-bottom: 18px; }
+    .role { font-size: 19px; }
+    .intro { gap: 18px; padding-bottom: 22px; align-content: end; }
+    .dock { gap: 8px; padding: 10px; border-radius: 24px; }
+    .dock img { width: 52px; }
+    .dock span { display: none; }
+    .minidock img { width: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .home { height: auto; }
+    .home + .launch + main { margin-top: 0; }
+    .hero { position: relative; height: auto; min-height: 100svh; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="top">
-    <a class="mark" href="#">Nadav Cohen</a>
-    <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <a class="cv" href="Nadav_Cohen_CV.pdf">CV (PDF)</a>
-    </nav>
-  </header>
-
-  <section class="hero">
+<div class="home">
+<header class="hero">
+  <div class="wallpaper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="screen">
+  <div class="wrap">
+    <div class="top">
+      <a class="mark" href="#"><img src="img/nadav.jpg" alt="" width="36" height="36">Nadav Cohen</a>
+      <nav aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="cv" href="Nadav_Cohen_CV.pdf">CV (PDF)</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap intro">
     <div>
-      <div class="name-row">
-        <img class="avatar" src="img/nadav.jpg" alt="Nadav Cohen" width="600" height="600">
-        <h1>Nadav<br>Cohen</h1>
-      </div>
-      <p class="role">Software engineering student at the Technion, building and shipping full-stack products.</p>
+      <h1>Nadav<br>Cohen</h1>
+      <p class="role">Software engineering student at the Technion. I build apps and ship them to real users.</p>
     </div>
     <div class="about">
       <p>I'm a fourth-year student in Haifa, looking for a student position in software development or QA automation.</p>
-      <p>Outside of my courses I've built three live products: a movie and TV catalog with an AI recommender, a camping map of Israel with an AI trip planner, and a real-time card-game app. Before university I was a QA tester for medical devices at Biosense Webster.</p>
+      <p>Outside of my courses I've built four live products: a weekly planner, a gym tracker, a camping map of Israel with an AI trip planner, and a movie and TV catalog with an AI recommender. A fifth, a card-game app, is on the way. Before university I was a QA tester for medical devices at Biosense Webster.</p>
       <div class="actions">
         <a class="btn solid" href="Nadav_Cohen_CV.pdf">Download CV</a>
         <a class="btn" href="https://github.com/Nadav167">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
-        <a class="btn" href="mailto:nadav167@gmail.com">Email me</a>
       </div>
     </div>
-  </section>
+  </div>
+  <nav class="dock-row" aria-label="Projects">
+    <ul class="dock" id="dock">
+      <li><a href="#momentum"><img src="img/momentum.png" alt="" width="104" height="104"><span>Momentum</span></a></li>
+      <li><a href="#force"><img src="img/force.png" alt="" width="104" height="104"><span>Force</span></a></li>
+      <li><a href="#pitron"><img src="img/pitron-shetach.png" alt="" width="104" height="104"><span>Pitron Shetach</span></a></li>
+      <li><a href="#ma-roim"><img src="img/ma-roim.png" alt="" width="104" height="104"><span>Ma Roim</span></a></li>
+      <li><a class="soon" href="#bored"><img src="img/boredgames.png" alt="" width="104" height="104"><span>BoredGames</span></a></li>
+    </ul>
+  </nav>
+  </div>
+</header>
 </div>
+
+<div class="launch" aria-hidden="true"><img src="img/momentum.png" alt=""></div>
 
 <main id="projects">
 
-  <section class="project ma-roim" aria-labelledby="p1">
+  <section class="project momentum" id="momentum" aria-labelledby="p1">
     <div class="wrap">
       <div class="p-head">
-        <img src="img/ma-roim.png" alt="" width="64" height="64">
-        <h2 id="p1">Ma Roim<span lang="he">מה רואים</span></h2>
+        <img src="img/momentum.png" alt="" width="76" height="76">
+        <h2 id="p1">Momentum<span class="he" lang="he">מומנטום</span></h2>
         <span class="tag">Live</span>
       </div>
-      <div class="p-grid">
-        <div class="screen" data-trailer="ma-roim"></div>
-        <div class="p-text">
-          <p class="lede">What to watch tonight: about 58,000 US and Israeli movies and series in Hebrew and English, with an AI that recommends from what's actually on your streaming services.</p>
-          <ul>
-            <li><strong>Data pipeline</strong> in Python that merges Wikidata, IMDb, TMDB and Wikipedia, rebuilt every week by GitHub Actions.</li>
-            <li><strong>AI recommendations</strong> grounded in the catalog: the model searches the database through tools, so it can only suggest real titles.</li>
-            <li><strong>Accounts</strong> with a personal list and likes, protected by row-level security in PostgreSQL.</li>
-          </ul>
-          <p class="stack">Python · JavaScript · PostgreSQL (Supabase) · GitHub Actions · Vercel · Claude API</p>
+      <div class="screen" data-trailer="momentum"></div>
+      <div class="p-body">
+        <div>
+          <p class="lede">A weekly planner built against procrastination: time blocks, habits with weekly targets, and homework hours spread out before the deadline.</p>
           <div class="p-links">
-            <a class="go" href="https://ma-roim-site.vercel.app">Open the site</a>
-            <a href="https://github.com/Nadav167/Ma-Roim">Code on GitHub</a>
+            <a class="go" href="https://momentum-il.vercel.app">Open the app</a>
+            <a href="https://github.com/Nadav167/Momentum">Code on GitHub</a>
           </div>
+        </div>
+        <div>
+          <ul class="points">
+            <li><strong>A scheduling engine</strong> that finds free time around lectures and calendar events and spreads a task's hours from today to an internal deadline, keeping buffer days for last.</li>
+            <li><strong>Honest tracking:</strong> every block is marked done, partial or missed, and a missed block moves to the next free slot in one tap.</li>
+            <li><strong>Sync and reminders:</strong> Firebase keeps phone and laptop in sync, a serverless job sends a push notification before each block, and blocks are copied to Google Calendar.</li>
+          </ul>
+          <ul class="stack" aria-label="Built with">
+            <li>TypeScript</li><li>React</li><li>Vite</li><li>Firebase</li><li>Vercel Functions</li><li>Web Push</li><li>Google Calendar API</li><li>Vitest</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="project pitron" aria-labelledby="p2">
+  <section class="project force" id="force" aria-labelledby="p2">
     <div class="wrap">
       <div class="p-head">
-        <img src="img/pitron-shetach.png" alt="" width="64" height="64">
-        <h2 id="p2">Pitron Shetach<span lang="he">פתרון שטח</span></h2>
+        <img src="img/force.png" alt="" width="76" height="76">
+        <h2 id="p2">Force</h2>
         <span class="tag">Live</span>
       </div>
-      <div class="p-grid">
-        <div class="screen" data-trailer="pitron"></div>
-        <div class="p-text">
-          <p class="lede">Camping sites and night camps in Israel, about 400 of them on one map, with an AI travel guide that plans your trip around them.</p>
-          <ul>
-            <li><strong>One codebase</strong> for the website, iPhone and Android, in Hebrew (right-to-left) and English.</li>
-            <li><strong>Data collection</strong> from OpenStreetMap and public listings, with de-duplication, translation and photos.</li>
-            <li><strong>AI travel guide</strong> that finds nearby places, saves itineraries to your account and exports them to PDF.</li>
+      <div class="screen" data-trailer="force"></div>
+      <div class="p-body">
+        <div>
+          <p class="lede">Momentum's sister app for the gym: a treadmill log and a three-day full-body program that sets your next weights for you.</p>
+          <div class="p-links">
+            <a class="go" href="https://force-il.vercel.app">Open the app</a>
+            <a href="https://github.com/Nadav167/force">Code on GitHub</a>
+          </div>
+        </div>
+        <div>
+          <ul class="points">
+            <li><strong>Cardio:</strong> calories from the ACSM walking formula and your body weight, with a weekly ring, trend charts and a consistency map.</li>
+            <li><strong>Weights:</strong> a set checklist with a rest timer, targets that move up on their own (double progression), and an illustration and video for every machine.</li>
+            <li><strong>One account with Momentum:</strong> the same Firebase login, in a single-file app that installs to the home screen.</li>
           </ul>
-          <p class="stack">TypeScript · React Native (Expo) · Node.js · PostgreSQL + PostGIS · Leaflet · Claude API</p>
+          <ul class="stack" aria-label="Built with">
+            <li>JavaScript</li><li>PWA</li><li>Firebase Auth</li><li>Firestore</li><li>SVG charts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project pitron" id="pitron" aria-labelledby="p3">
+    <div class="wrap">
+      <div class="p-head">
+        <img src="img/pitron-shetach.png" alt="" width="76" height="76">
+        <h2 id="p3">Pitron Shetach<span class="he" lang="he">פתרון שטח</span></h2>
+        <span class="tag">Live</span>
+      </div>
+      <div class="screen" data-trailer="pitron"></div>
+      <div class="p-body">
+        <div>
+          <p class="lede">Camping sites and night camps in Israel, about 400 of them on one map, with an AI travel guide that plans your trip around them.</p>
           <div class="p-links">
             <a class="go" href="https://pitaron-shetach.vercel.app">Open the site</a>
             <a href="https://github.com/Nadav167/Pitaron-Shetach">Code on GitHub</a>
           </div>
         </div>
+        <div>
+          <ul class="points">
+            <li><strong>One codebase</strong> for the website, iPhone and Android, in Hebrew (right-to-left) and English.</li>
+            <li><strong>Data collection</strong> from OpenStreetMap and public listings, with de-duplication, translation and photos.</li>
+            <li><strong>AI travel guide</strong> that finds nearby places, saves itineraries to your account and exports them to PDF.</li>
+          </ul>
+          <ul class="stack" aria-label="Built with">
+            <li>TypeScript</li><li>React Native (Expo)</li><li>Node.js</li><li>PostgreSQL + PostGIS</li><li>Leaflet</li><li>Claude API</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="project bored" aria-labelledby="p3">
+  <section class="project ma-roim" id="ma-roim" aria-labelledby="p4">
     <div class="wrap">
       <div class="p-head">
-        <img src="img/boredgames.png" alt="" width="64" height="64">
-        <h2 id="p3">BoredGames</h2>
-        <span class="tag">In progress</span>
+        <img src="img/ma-roim.png" alt="" width="76" height="76">
+        <h2 id="p4">Ma Roim<span class="he" lang="he">מה רואים</span></h2>
+        <span class="tag">Live</span>
       </div>
-      <div class="p-grid">
-        <div class="screen" data-trailer="bored"></div>
-        <div class="p-text">
-          <p class="lede">Card and board games to play with friends or against bots, as an app you install on your phone.</p>
-          <ul>
-            <li><strong>Real-time multiplayer</strong> with friends, invites and online status, synced through Firebase.</li>
-            <li><strong>More games</strong> are on the way.</li>
+      <div class="screen" data-trailer="ma-roim"></div>
+      <div class="p-body">
+        <div>
+          <p class="lede">What to watch tonight: about 58,000 US and Israeli movies and series in Hebrew and English, with an AI that recommends from what's actually on your streaming services.</p>
+          <div class="p-links">
+            <a class="go" href="https://ma-roim-site.vercel.app">Open the site</a>
+            <a href="https://github.com/Nadav167/Ma-Roim">Code on GitHub</a>
+          </div>
+        </div>
+        <div>
+          <ul class="points">
+            <li><strong>Data pipeline</strong> in Python that merges Wikidata, IMDb, TMDB and Wikipedia, rebuilt every week by GitHub Actions.</li>
+            <li><strong>AI recommendations</strong> grounded in the catalog: the model searches the database through tools, so it can only suggest real titles.</li>
+            <li><strong>Accounts</strong> with a personal list and likes, protected by row-level security in PostgreSQL.</li>
           </ul>
-          <p class="stack">JavaScript · Firebase Realtime Database · Firebase Auth · PWA</p>
+          <ul class="stack" aria-label="Built with">
+            <li>Python</li><li>JavaScript</li><li>PostgreSQL (Supabase)</li><li>GitHub Actions</li><li>Vercel</li><li>Claude API</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project bored" id="bored" aria-labelledby="p5">
+    <div class="wrap">
+      <div class="p-head">
+        <img src="img/boredgames.png" alt="" width="76" height="76">
+        <h2 id="p5">BoredGames</h2>
+        <span class="tag">Coming soon</span>
+      </div>
+      <div class="p-body">
+        <div>
+          <p class="lede">Card and board games to play with friends or against bots, as an app you install on your phone.</p>
           <div class="p-links">
             <a class="go" href="https://boredgames-il.vercel.app">Try it</a>
             <a href="https://github.com/Nadav167/BoredGames">Code on GitHub</a>
           </div>
+        </div>
+        <div>
+          <ul class="points">
+            <li><strong>Real-time multiplayer</strong> with friends, invites and online status, synced through Firebase.</li>
+            <li><strong>More games</strong> are on the way.</li>
+          </ul>
+          <ul class="stack" aria-label="Built with">
+            <li>JavaScript</li><li>Firebase Realtime Database</li><li>Firebase Auth</li><li>PWA</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -250,7 +429,7 @@
 
 </main>
 
-<div class="wrap">
+<div class="wrap end">
   <section class="contact" id="contact">
     <h2>Let's talk</h2>
     <p>I'm looking for a student position in central or northern Israel, 2–3 days a week. The quickest way to reach me is email or phone.</p>
@@ -261,60 +440,122 @@
       <a class="btn" href="Nadav_Cohen_CV.pdf">Download CV</a>
     </div>
   </section>
-  <footer>Nadav Cohen · Haifa, Israel</footer>
+  <footer>Nadav Cohen, Haifa, Israel</footer>
 </div>
 
+<nav class="dock minidock" id="minidock" aria-label="Jump to a project"></nav>
+
 <script>
-  // Scroll color morph: each part of the page has a palette; between two parts the colors blend smoothly.
-  (() => {
-    const light = { bg: '#f2f4f3', fg: '#14181b', soft: '#5e676c', acc: '#14181b', rule: '#d3d9dc' };
-    const themes = {
-      'ma-roim': { bg: '#100d0a', fg: '#f4ede4', soft: '#b9ab98', acc: '#ffb547', rule: '#2e261d' },
-      'pitron':  { bg: '#1f4d3a', fg: '#fbf8ef', soft: '#c4d6c9', acc: '#a8d8bc', rule: '#2f6650' },
-      'bored':   { bg: '#1b1d48', fg: '#ffffff', soft: '#c3c5ef', acc: '#ffd84d', rule: '#2e3170' }
-    };
-    const stops = [
-      { el: document.querySelector('.hero'), pal: light },
-      ...[...document.querySelectorAll('.project')].map(el => ({ el, pal: themes[el.classList[1]] })),
-      { el: document.getElementById('contact'), pal: light }
-    ];
-    const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-    const parsed = stops.map(s => Object.fromEntries(Object.entries(s.pal).map(([k, v]) => [k, hex(v)])));
-    const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
-    const root = document.documentElement;
-    root.classList.add('morph');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
 
-    let queued = false;
-    function paint() {
-      queued = false;
-      // Each blend runs while the next section's top edge moves from 85% to 35% of the screen height,
-      // but never before you start scrolling, so the page always opens in its first colors.
-      const vh = innerHeight, y = scrollY;
-      let i = 0, t = 0;
-      for (let k = 1; k < stops.length; k++) {
-        const edge = stops[k].el.getBoundingClientRect().top + y;
-        const start = Math.max(0, edge - vh * 0.85), end = Math.max(start + vh * 0.3, edge - vh * 0.35);
-        const p = (y - start) / (end - start);
-        if (p > 0) { i = k - 1; t = Math.min(1, p); }
-      }
-      const a = parsed[i], b = parsed[Math.min(i + 1, parsed.length - 1)];
-      const c = {}; for (const k in a) c[k] = mix(a[k], b[k], t);
-      const set = (n, v) => root.style.setProperty(n, v);
-      set('--bg', c.bg); set('--fg', c.fg); set('--soft', c.soft); set('--acc', c.acc); set('--rule', c.rule);
-      set('--paper', c.bg); set('--ink', c.fg); set('--muted', c.soft); set('--line', c.rule);
+  // ---------- the small dock: a copy of the hero dock that follows you through the projects ----------
+  const mini = document.getElementById('minidock');
+  mini.innerHTML = document.getElementById('dock').innerHTML;
+  mini.querySelectorAll('span').forEach(s => s.classList.add('sr'));
+  mini.querySelectorAll('img').forEach(i => { i.width = 44; i.height = 44; });
+
+  // ---------- page color: each project has its own, and between two of them they blend as you scroll ----------
+  const paper = '#e7e9ee';
+  const projects = [...document.querySelectorAll('.project')];
+  const contact = document.getElementById('contact');
+  const colorOf = el => getComputedStyle(el).getPropertyValue('--bg').trim();
+  const stops = [...projects, contact].map(el => ({ el, rgb: (el === contact ? paper : colorOf(el)) }));
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  stops.forEach(s => { s.rgb = hex(s.rgb); });
+  const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+  root.classList.add('morph');
+
+  const hero = document.querySelector('.hero');
+  const home = document.querySelector('.home');
+  const screen = document.querySelector('.screen');
+  const launch = document.querySelector('.launch');
+  const glyph = launch.querySelector('img');
+  const firstIcon = document.querySelector('#dock img');
+  const firstContent = projects[0].querySelector('.wrap');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const smooth = t => t * t * (3 - 2 * t);
+  const clamp01 = t => Math.min(1, Math.max(0, t));
+  let current = -1;
+
+  let queued = false;
+  function paint() {
+    queued = false;
+    const vh = innerHeight, vw = innerWidth, y = scrollY;
+
+    // 1. Opening Momentum: the home screen stays pinned while its icon grows until it fills the screen,
+    //    and the home screen behind it sinks back, like an app opening on a phone.
+    const run = home.offsetHeight - vh;
+    const p = reduce ? 1 : clamp01(y / Math.max(1, run));
+    if (p > 0 && p < 1) {
+      screen.style.transform = '';
+      const r = firstIcon.getBoundingClientRect();
+      const e = smooth(p);
+      screen.style.transform = `scale(${1 - 0.08 * e})`;
+      screen.style.filter = `blur(${(6 * e).toFixed(2)}px)`;
+      screen.style.opacity = 1 - 0.55 * e;
+      firstIcon.style.visibility = 'hidden';
+      launch.style.display = 'block';
+      launch.style.transform = `translate(${r.left * (1 - e)}px, ${r.top * (1 - e)}px)`;
+      launch.style.width = (r.width + (vw - r.width) * e) + 'px';
+      launch.style.height = (r.height + (vh - r.height) * e) + 'px';
+      launch.style.borderRadius = (r.width * 0.23 * (1 - e)) + 'px';
+      glyph.style.width = (r.width * (1 + 0.6 * e)) + 'px';
+      glyph.style.opacity = 1 - smooth(clamp01((p - 0.3) / 0.45));
+      // at the very end the opened app hands over to the real section underneath
+      launch.style.opacity = 1 - smooth(clamp01((p - 0.9) / 0.1));
+    } else {
+      launch.style.display = 'none';
+      screen.style.transform = screen.style.filter = screen.style.opacity = '';
+      firstIcon.style.visibility = '';
     }
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    paint();
-  })();
+    const handed = p >= 0.9 && !reduce;
+    hero.style.visibility = handed ? 'hidden' : '';
+    firstContent.style.opacity = reduce ? 1 : smooth(clamp01((p - 0.88) / 0.12));
 
-  // Trailers: add files to videos/ with these names and they appear automatically.
+    // 2. After that, the page color follows the projects.
+    let i = 0, t = 0;
+    for (let k = 1; k < stops.length; k++) {
+      const edge = stops[k].el.getBoundingClientRect().top + y;
+      const start = Math.max(0, edge - vh * 0.85), end = Math.max(start + vh * 0.3, edge - vh * 0.35);
+      const q = (y - start) / (end - start);
+      if (q > 0) { i = k - 1; t = Math.min(1, q); }
+    }
+    const bg = !handed && !reduce ? paper : mix(stops[i].rgb, stops[Math.min(i + 1, stops.length - 1)].rgb, t);
+    root.style.setProperty('--bg', bg);
+    meta.content = bg;
+
+    // 3. The small dock shows up once you are inside the apps, and marks the one on screen.
+    mini.classList.toggle('on', p >= 1 && contact.getBoundingClientRect().top > vh * 0.6);
+    let on = 0;
+    projects.forEach((el, k) => { if (el.getBoundingClientRect().top < vh * 0.5) on = k; });
+    if (on !== current) {
+      current = on;
+      mini.querySelectorAll('a').forEach((a, k) => a.setAttribute('aria-current', k === on));
+    }
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  paint();
+
+  // ---------- trailers: add files to videos/ with these names and they appear automatically ----------
   const TRAILERS = {
-    'ma-roim': { en: 'videos/ma-roim-en.mp4', he: 'videos/ma-roim-he.mp4', site: 'https://ma-roim-site.vercel.app' },
-    'pitron':  { en: 'videos/pitron-shetach-en.mp4', he: 'videos/pitron-shetach-he.mp4', site: 'https://pitaron-shetach.vercel.app' },
-    'bored':   { site: 'https://boredgames-il.vercel.app' }
+    'momentum': { en: 'videos/momentum-en.mp4', he: 'videos/momentum-he.mp4', site: 'https://momentum-il.vercel.app' },
+    'force':    { en: 'videos/force-en.mp4', he: 'videos/force-he.mp4', site: 'https://force-il.vercel.app' },
+    'pitron':   { en: 'videos/pitron-shetach-en.mp4', he: 'videos/pitron-shetach-he.mp4', site: 'https://pitaron-shetach.vercel.app' },
+    'ma-roim':  { en: 'videos/ma-roim-en.mp4', he: 'videos/ma-roim-he.mp4', site: 'https://ma-roim-site.vercel.app' }
   };
+  const ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+  // A trailer plays silently while it is on screen and pauses when it leaves. Once you turn the sound on, it's yours to control.
+  const watcher = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const v = en.target;
+      if (v.dataset.touched) return;
+      if (en.isIntersecting) v.play().catch(() => {}); else v.pause();
+    });
+  }, { threshold: 0.45 }) : null;
 
   document.querySelectorAll('[data-trailer]').forEach(box => {
     const t = TRAILERS[box.dataset.trailer];
@@ -333,16 +574,32 @@
     video.controls = true;
     video.preload = 'metadata';
     video.playsInline = true;
+    video.muted = true;
+    video.loop = true;
     video.addEventListener('error', empty);
     frame.appendChild(video);
 
-    const show = lang => {
-      video.poster = t[lang].replace('.mp4', '.jpg');
-      video.src = t[lang];
-      bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    const sound = document.createElement('button');
+    sound.type = 'button';
+    sound.className = 'sound';
+    sound.innerHTML = ICON_SOUND + 'Watch with sound';
+    sound.onclick = () => {
+      video.dataset.touched = '1';
+      video.muted = false; video.loop = false; video.currentTime = 0;
+      video.play().catch(() => {});
+      sound.remove();
     };
+    frame.appendChild(sound);
+    video.addEventListener('volumechange', () => { if (!video.muted) { video.dataset.touched = '1'; sound.remove(); } });
 
     const bar = document.createElement('div');
+    const show = lang => {
+      const playing = !video.paused;
+      video.poster = t[lang].replace('.mp4', '.jpg');
+      video.src = t[lang];
+      if (playing) video.play().catch(() => {});
+      bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    };
     bar.className = 'lang';
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'Trailer language');
@@ -357,6 +614,7 @@
     });
     if (langs.length > 1) box.appendChild(bar);
     show('en');
+    if (watcher) watcher.observe(video);
   });
 </script>
 </body>

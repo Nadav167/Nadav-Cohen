@@ -382,6 +382,8 @@
   .bigname { direction: ltr; text-align: left; }
   .top nav { align-items: center; }
   .lang-switch { font-size: 14px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; }
+  [lang="he"] .bigname[data-he] > span { direction: rtl; font-family: Fredoka, var(--body); font-weight: 700; letter-spacing: 0; }
+  [lang="he"] .p-head h2[data-he] { font-family: Fredoka, var(--body); font-weight: 700; letter-spacing: 0; }
   [lang="he"] .hero h1, [lang="he"] .contact h2, [lang="he"] .cta-line, [lang="he"] .tour-steps strong { font-family: Fredoka, var(--body); font-weight: 700; letter-spacing: 0; }
   [lang="he"] .hero h1 { line-height: .9; }
   [lang="he"] .tour-steps strong { font-family: var(--body); letter-spacing: -0.01em; }
@@ -451,7 +453,7 @@
   <p class="hint" data-he="פתחו אפליקציה כדי לראות את הפרויקט">Open an app to see the project</p>
   <nav class="dock-row" aria-label="Projects">
     <ul class="dock" id="dock">
-      <li><a href="#momentum"><img src="img/momentum.png" alt="" width="104" height="104"><span>Momentum</span></a></li>
+      <li><a href="#momentum"><img src="img/momentum.png" alt="" width="104" height="104"><span data-he="מומנטום">Momentum</span></a></li>
       <li><a href="#force"><img src="img/force.png" alt="" width="104" height="104"><span>Force</span></a></li>
       <li><a href="#pitron"><img src="img/pitron-shetach.png" alt="" width="104" height="104"><span data-he="פתרון שטח">Pitron Shetach</span></a></li>
       <li><a href="#ma-roim"><img src="img/ma-roim.png" alt="" width="104" height="104"><span data-he="מה רואים">Ma Roim</span></a></li>
@@ -468,11 +470,11 @@
 <main id="projects">
 
   <section class="project momentum" id="momentum" aria-labelledby="p1" tabindex="-1">
-    <div class="bigname" aria-hidden="true"><span><b>M</b><b>O</b><b>M</b><b>E</b><b>N</b><b>T</b><b>U</b><b>M</b></span></div>
+    <div class="bigname" aria-hidden="true" data-he="&lt;span&gt;&lt;b&gt;מ&lt;/b&gt;&lt;b&gt;ו&lt;/b&gt;&lt;b&gt;מ&lt;/b&gt;&lt;b&gt;נ&lt;/b&gt;&lt;b&gt;ט&lt;/b&gt;&lt;b&gt;ו&lt;/b&gt;&lt;b&gt;ם&lt;/b&gt;&lt;/span&gt;"><span><b>M</b><b>O</b><b>M</b><b>E</b><b>N</b><b>T</b><b>U</b><b>M</b></span></div>
     <div class="wrap">
       <div class="p-head">
         <img src="img/momentum.png" alt="" width="76" height="76">
-        <h2 id="p1">Momentum<span class="he" lang="he">מומנטום</span></h2>
+        <h2 id="p1" data-he="מומנטום">Momentum<span class="he" lang="he">מומנטום</span></h2>
         <span class="tag" data-he="באוויר">Live</span>
       </div>
       <div class="screen" data-trailer="momentum"></div>
@@ -588,11 +590,11 @@
   </section>
 
   <section class="project pitron" id="pitron" aria-labelledby="p3" tabindex="-1">
-    <div class="bigname" aria-hidden="true"><span><b>P</b><b>I</b><b>T</b><b>R</b><b>O</b><b>N</b></span></div>
+    <div class="bigname" aria-hidden="true" data-he="&lt;span&gt;&lt;b&gt;פ&lt;/b&gt;&lt;b&gt;ת&lt;/b&gt;&lt;b&gt;ר&lt;/b&gt;&lt;b&gt;ו&lt;/b&gt;&lt;b&gt;ן&lt;/b&gt;&lt;/span&gt;"><span><b>P</b><b>I</b><b>T</b><b>R</b><b>O</b><b>N</b></span></div>
     <div class="wrap">
       <div class="p-head">
         <img src="img/pitron-shetach.png" alt="" width="76" height="76">
-        <h2 id="p3">Pitron Shetach<span class="he" lang="he">פתרון שטח</span></h2>
+        <h2 id="p3" data-he="פתרון שטח">Pitron Shetach<span class="he" lang="he">פתרון שטח</span></h2>
         <span class="tag" data-he="באוויר">Live</span>
       </div>
       <div class="screen" data-trailer="pitron"></div>
@@ -648,11 +650,11 @@
   </section>
 
   <section class="project ma-roim" id="ma-roim" aria-labelledby="p4" tabindex="-1">
-    <div class="bigname" aria-hidden="true"><span><b>M</b><b>A</b><b>&nbsp;</b><b>R</b><b>O</b><b>I</b><b>M</b></span></div>
+    <div class="bigname" aria-hidden="true" data-he="&lt;span&gt;&lt;b&gt;מ&lt;/b&gt;&lt;b&gt;ה&lt;/b&gt;&lt;b&gt;&amp;nbsp;&lt;/b&gt;&lt;b&gt;ר&lt;/b&gt;&lt;b&gt;ו&lt;/b&gt;&lt;b&gt;א&lt;/b&gt;&lt;b&gt;י&lt;/b&gt;&lt;b&gt;ם&lt;/b&gt;&lt;/span&gt;"><span><b>M</b><b>A</b><b>&nbsp;</b><b>R</b><b>O</b><b>I</b><b>M</b></span></div>
     <div class="wrap">
       <div class="p-head">
         <img src="img/ma-roim.png" alt="" width="76" height="76">
-        <h2 id="p4">Ma Roim<span class="he" lang="he">מה רואים</span></h2>
+        <h2 id="p4" data-he="מה רואים">Ma Roim<span class="he" lang="he">מה רואים</span></h2>
         <span class="tag" data-he="באוויר">Live</span>
       </div>
       <div class="screen" data-trailer="ma-roim"></div>

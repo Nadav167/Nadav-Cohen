@@ -327,6 +327,40 @@
   .glow.on { opacity: 1; }
   .glow { transition: opacity .6s, --gc .8s; }
   @media (max-width: 560px) { .bigname { margin-top: -20px; } }
+
+  /* ---------- my photo, as a widget on the home screen ---------- */
+  .photo { margin: 0; width: clamp(150px, 15vw, 210px); aspect-ratio: 1; border-radius: 30px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .55), 0 22px 50px -20px rgb(20 24 40 / .45); animation: land .8s .15s cubic-bezier(.2,1.5,.4,1) both; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 22%; transform: scale(1.35); transform-origin: 38% 22%; }
+  @media (max-width: 900px) {
+    .name-block { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .name-block h1 { margin-bottom: 0; }
+    .photo { width: clamp(96px, 27vw, 150px); border-radius: 24px; flex: none; }
+  }
+
+  /* on shorter laptop screens everything on the home screen shrinks a little, so the dock always fits */
+  @media (min-width: 901px) {
+    .hero h1 { font-size: clamp(54px, min(9.4vw, 15.5svh), 136px); }
+    .photo { width: clamp(110px, min(15vw, 21svh), 210px); }
+    #dock img { width: clamp(58px, min(8.4vw, 11.5svh), 104px); }
+  }
+  @media (min-width: 901px) and (max-height: 860px) {
+    .intro { padding-top: 16px; padding-bottom: 20px; }
+    .hero h1 { margin-bottom: 18px; }
+    .top { padding: 16px 0; }
+  }
+  /* the phone tour leaves room for the small dock at the bottom of the screen */
+  @media (min-width: 901px) {
+    .tour-stick { padding: 24px 0 104px; box-sizing: border-box; }
+    .phone { --pw: min(330px, calc((100svh - 150px) * .462)); }
+  }
+
+  /* an app page's own top padding would make the phone stick lower down, so the space moves inside the page */
+  html.apps .project { padding-top: 0; }
+  html.apps .project .bigname { margin-top: 80px; }
+  html.apps .contact-app > .wrap { padding-top: 120px; }
+  @media (max-width: 900px) { html.apps .project .bigname { margin-top: 44px; } html.apps .contact-app > .wrap { padding-top: 84px; } }
+  @media (max-width: 560px) { html.apps .project .bigname { margin-top: 64px; } }
 </style>
 </head>
 <body>
@@ -346,12 +380,14 @@
   </div>
   <div class="wrap intro">
     <div>
-      <h1>Nadav<br>Cohen</h1>
-      <p class="role">Software engineering student at the Technion. I build apps and ship them to real users.</p>
+      <div class="name-block">
+        <h1>Nadav<br>Cohen</h1>
+        <figure class="photo"><img src="img/nadav.jpg" alt="Nadav Cohen" width="600" height="600"></figure>
+      </div>
     </div>
     <div class="about">
-      <p>I'm a fourth-year student in Haifa, looking for a student position in software development or QA automation.</p>
-      <p>Outside of my courses I've built four live products: a weekly planner, a gym tracker, a camping map of Israel with an AI trip planner, and a movie and TV catalog with an AI recommender. A fifth, a card-game app, is on the way. Before university I was a QA tester for medical devices at Biosense Webster.</p>
+      <p>I'm a fourth-year student at the Technion, looking for a student position in software development or QA automation.</p>
+      <p>Outside of my courses I've built four live products: a weekly planner, a gym tracker, a camping site guide for Israel with an AI trip planner, and a movie and TV catalog with an AI recommender. A fifth, a card-game app, is on the way.</p>
       <div class="actions">
         <a class="btn solid" href="Nadav_Cohen_CV.pdf">Download CV</a>
         <a class="btn" href="https://github.com/Nadav167">GitHub</a>

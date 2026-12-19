@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),l;try{l=q==='en'||q==='he'?q:(localStorage.getItem('lang')||'he');if(q)localStorage.setItem('lang',q);}catch(e){l=q||'he';}var d=document.documentElement;d.lang=l;d.dir=l==='he'?'rtl':'ltr';if(l==='he')d.classList.add('i18n-pending');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nadav Cohen – Software Engineering Student</title>
 <meta name="description" content="Nadav Cohen, software engineering student at the Technion. Projects: Momentum, Force, Pitron Shetach, Ma Roim and BoredGames.">
@@ -267,7 +268,9 @@
   @media (max-width: 560px) { .hint { font-size: 13px; margin-bottom: 8px; } .back { padding: 8px 13px 8px 10px; font-size: 14px; } }
 
   /* ---------- inside the app: a phone that changes screens as you scroll ---------- */
-  .tour { position: relative; height: calc(var(--n) * 70vh + 100svh); margin-top: 72px; }
+  .tour { position: relative; height: calc((var(--n) - 1) * 70vh + 100svh + 20vh); margin-top: 72px; }
+  /* the tour is the end of its app page: nothing to scroll past it */
+  html.apps .project:has(.tour) { padding-bottom: 0; }
   .tour-stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 520px) auto; justify-content: center; align-items: center; gap: clamp(32px, 6vw, 96px); }
   .tour-kicker { font: 700 14px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 0 0 22px; }
   .tour-steps { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; }
@@ -295,7 +298,7 @@
   .phone::after { content: ""; position: absolute; inset: calc(var(--pw) * .035); border-radius: calc(var(--pw) * .13); pointer-events: none;
     background: linear-gradient(115deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / 0) 32%); }
   @media (max-width: 900px) {
-    .tour { height: calc(var(--n) * 80vh + 100svh); margin-top: 48px; }
+    .tour { height: calc((var(--n) - 1) * 80vh + 100svh + 20vh); margin-top: 48px; }
     .tour-stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; justify-items: center; align-items: start; gap: 18px; padding: 18px 0 92px; }
     .phone-stage { grid-row: 2; align-self: center; }
     .phone { --pw: min(300px, calc((100svh - 300px) * .462)); }
@@ -361,6 +364,43 @@
   html.apps .contact-app > .wrap { padding-top: 120px; }
   @media (max-width: 900px) { html.apps .project .bigname { margin-top: 44px; } html.apps .contact-app > .wrap { padding-top: 84px; } }
   @media (max-width: 560px) { html.apps .project .bigname { margin-top: 64px; } }
+
+  /* the photo sits to the left of the name, as tall as the two lines of it */
+  .name-block { display: flex; align-items: center; justify-content: flex-start; gap: clamp(14px, 2vw, 28px); --nf: clamp(54px, 9.4vw, 136px); }
+  .name-block h1 { font-size: var(--nf); margin: 0; }
+  .name-block .photo { width: calc(var(--nf) * 1.72); flex: none; border-radius: calc(var(--nf) * .28); }
+  [dir="rtl"] .name-block .photo { order: 1; }
+  @media (min-width: 901px) {
+    .intro { grid-template-columns: auto minmax(320px, 1fr); }
+    .name-block { --nf: clamp(54px, min(7.4vw, 14svh), 118px); }
+  }
+
+  /* ---------- Hebrew (right to left) and English ---------- */
+  html.i18n-pending body { visibility: hidden; }
+  .bigname { direction: ltr; text-align: left; }
+  .top nav { align-items: center; }
+  .lang-switch { font-size: 14px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; }
+  [lang="he"] .hero h1, [lang="he"] .contact h2 { font-family: var(--body); font-weight: 700; letter-spacing: -0.02em; line-height: .95; }
+  [lang="he"] .tour-steps strong { font-family: var(--body); letter-spacing: -0.01em; }
+  [lang="he"] .tour-kicker { letter-spacing: .04em; }
+  [lang="he"] .dock .soon::after { content: "בקרוב"; }
+  .dock .soon::after { right: auto; inset-inline-end: -10px; }
+  .back { left: auto; inset-inline-start: max(16px, env(safe-area-inset-left)); }
+  [dir="rtl"] .back svg { transform: scaleX(-1); }
+  .sound { left: auto; inset-inline-start: 18px; }
+  .tour-steps { padding: 0; padding-inline-start: 26px; }
+  .tour-steps::before, .tour-bar { left: auto; inset-inline-start: 0; }
+  @media (max-width: 900px) { .tour-steps { padding-inline-start: 0; } .sound { inset-inline-start: 10px; } }
+  /* ---------- the closing line on every app page ---------- */
+  .cta { margin-top: 72px; padding: 40px 0 150px; border-top: 1px solid var(--rule); }
+  .cta-line { font: 700 clamp(28px, 3.6vw, 48px)/1.1 var(--display); letter-spacing: -0.04em; margin: 0 0 22px; }
+  [lang="he"] .cta-line { font-family: var(--body); letter-spacing: -0.01em; }
+  .project:has(.tour) .cta { margin-top: 0; }
+  /* six apps in the dock: the icons shrink a little on narrow phones so they all fit */
+  @media (max-width: 560px) {
+    #dock img { width: min(52px, calc((100vw - 92px) / 6)); }
+    .minidock img, .minidock .home-btn { width: min(38px, calc((100vw - 96px) / 7)); height: auto; aspect-ratio: 1; }
+  }
 </style>
 </head>
 <body>
@@ -371,38 +411,40 @@
   <div class="screen">
   <div class="wrap">
     <div class="top">
-      <a class="mark" href="#"><img src="img/nadav.jpg" alt="" width="36" height="36">Nadav Cohen</a>
+      <a class="mark" href="#"><img src="img/nadav.jpg" alt="" width="36" height="36"><span data-he="נדב כהן">Nadav Cohen</span></a>
       <nav aria-label="Sections">
-        <a class="contact-link" href="#contact">Contact</a>
-        <a class="cv" href="Nadav_Cohen_CV.pdf">CV (PDF)</a>
+        <a class="contact-link" href="#contact" data-he="צור קשר">Contact</a>
+        <a class="cv" href="Nadav_Cohen_CV.pdf" data-he="קורות חיים (PDF)">CV (PDF)</a>
+        <a class="lang-switch" href="?lang=en" lang="en">English</a>
       </nav>
     </div>
   </div>
   <div class="wrap intro">
     <div>
       <div class="name-block">
-        <h1>Nadav<br>Cohen</h1>
         <figure class="photo"><img src="img/nadav.jpg" alt="Nadav Cohen" width="600" height="600"></figure>
+        <h1 data-he="נדב&lt;br&gt;כהן">Nadav<br>Cohen</h1>
       </div>
     </div>
     <div class="about">
-      <p>I'm a fourth-year student at the Technion, looking for a student position in software development or QA automation.</p>
-      <p>Outside of my courses I've built four live products: a weekly planner, a gym tracker, a camping site guide for Israel with an AI trip planner, and a movie and TV catalog with an AI recommender. A fifth, a card-game app, is on the way.</p>
+      <p data-he="סטודנט שנה רביעית להנדסת תוכנה בטכניון, מחפש משרת סטודנט בפיתוח תוכנה או באוטומציית QA.">I'm a fourth-year student at the Technion, looking for a student position in software development or QA automation.</p>
+      <p data-he="מחוץ ללימודים בניתי ארבעה מוצרים שעובדים באוויר: מתכנן שבועי, אפליקציה למעקב אימונים, מדריך אתרי קמפינג בישראל עם מתכנן טיולים מבוסס AI, וקטלוג סרטים וסדרות עם המלצות AI. החמישי, אפליקציית משחקי קלפים, בדרך.">Outside of my courses I've built four live products: a weekly planner, a gym tracker, a camping site guide for Israel with an AI trip planner, and a movie and TV catalog with an AI recommender. A fifth, a card-game app, is on the way.</p>
       <div class="actions">
-        <a class="btn solid" href="Nadav_Cohen_CV.pdf">Download CV</a>
+        <a class="btn solid" href="Nadav_Cohen_CV.pdf" data-he="להורדת קורות חיים">Download CV</a>
         <a class="btn" href="https://github.com/Nadav167">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
       </div>
     </div>
   </div>
-  <p class="hint">Open an app to see the project</p>
+  <p class="hint" data-he="פתחו אפליקציה כדי לראות את הפרויקט">Open an app to see the project</p>
   <nav class="dock-row" aria-label="Projects">
     <ul class="dock" id="dock">
       <li><a href="#momentum"><img src="img/momentum.png" alt="" width="104" height="104"><span>Momentum</span></a></li>
       <li><a href="#force"><img src="img/force.png" alt="" width="104" height="104"><span>Force</span></a></li>
-      <li><a href="#pitron"><img src="img/pitron-shetach.png" alt="" width="104" height="104"><span>Pitron Shetach</span></a></li>
-      <li><a href="#ma-roim"><img src="img/ma-roim.png" alt="" width="104" height="104"><span>Ma Roim</span></a></li>
+      <li><a href="#pitron"><img src="img/pitron-shetach.png" alt="" width="104" height="104"><span data-he="פתרון שטח">Pitron Shetach</span></a></li>
+      <li><a href="#ma-roim"><img src="img/ma-roim.png" alt="" width="104" height="104"><span data-he="מה רואים">Ma Roim</span></a></li>
       <li><a class="soon" href="#bored"><img src="img/boredgames.png" alt="" width="104" height="104"><span>BoredGames</span></a></li>
+      <li><a href="#contact"><img src="img/contact.svg" alt="" width="104" height="104"><span data-he="צור קשר">Contact</span></a></li>
     </ul>
   </nav>
   </div>
@@ -419,24 +461,24 @@
       <div class="p-head">
         <img src="img/momentum.png" alt="" width="76" height="76">
         <h2 id="p1">Momentum<span class="he" lang="he">מומנטום</span></h2>
-        <span class="tag">Live</span>
+        <span class="tag" data-he="באוויר">Live</span>
       </div>
       <div class="screen" data-trailer="momentum"></div>
       <div class="p-body">
         <div>
-          <p class="lede">A weekly planner built against procrastination: time blocks, habits with weekly targets, and homework hours spread out before the deadline.</p>
+          <p class="lede" data-he="מתכנן שבועי נגד דחיינות: בלוקים של זמן, הרגלים עם יעד שבועי, ושעות לתרגילי בית שמתפזרות לפני הדדליין.">A weekly planner built against procrastination: time blocks, habits with weekly targets, and homework hours spread out before the deadline.</p>
           <div class="p-links">
-            <a class="go" href="https://momentum-il.vercel.app">Open the app</a>
-            <a href="https://github.com/Nadav167/Momentum">Code on GitHub</a>
+            <a class="go" href="https://momentum-il.vercel.app" data-he="לפתיחת האפליקציה">Open the app</a>
+            <a href="https://github.com/Nadav167/Momentum" data-he="הקוד ב-GitHub">Code on GitHub</a>
           </div>
         </div>
         <div>
           <ul class="points">
-            <li><strong>A scheduling engine</strong> that finds free time around lectures and calendar events and spreads a task's hours from today to an internal deadline, keeping buffer days for last.</li>
-            <li><strong>Honest tracking:</strong> every block is marked done, partial or missed, and a missed block moves to the next free slot in one tap.</li>
-            <li><strong>Sync and reminders:</strong> Firebase keeps phone and laptop in sync, a serverless job sends a push notification before each block, and blocks are copied to Google Calendar.</li>
+            <li data-he="&lt;strong&gt;מנוע שיבוץ&lt;/strong&gt; שמוצא זמן פנוי מסביב להרצאות ולאירועים ביומן, ומפזר את שעות המשימה מהיום ועד דדליין פנימי, עם ימי מרווח בסוף."><strong>A scheduling engine</strong> that finds free time around lectures and calendar events and spreads a task's hours from today to an internal deadline, keeping buffer days for last.</li>
+            <li data-he="&lt;strong&gt;מעקב כנה:&lt;/strong&gt; כל בלוק מסומן כבוצע, חלקי או פוספס, ובלוק שפוספס עובר לחלון הפנוי הבא בלחיצה אחת."><strong>Honest tracking:</strong> every block is marked done, partial or missed, and a missed block moves to the next free slot in one tap.</li>
+            <li data-he="&lt;strong&gt;סנכרון ותזכורות:&lt;/strong&gt; Firebase מסנכרן בין הטלפון למחשב, פונקציית serverless שולחת התראה לפני כל בלוק, והבלוקים מועתקים ליומן Google."><strong>Sync and reminders:</strong> Firebase keeps phone and laptop in sync, a serverless job sends a push notification before each block, and blocks are copied to Google Calendar.</li>
           </ul>
-          <ul class="stack" aria-label="Built with">
+          <ul class="stack" aria-label="Built with" data-he-aria="נבנה עם">
             <li>TypeScript</li><li>React</li><li>Vite</li><li>Firebase</li><li>Vercel Functions</li><li>Web Push</li><li>Google Calendar API</li><li>Vitest</li>
           </ul>
         </div>
@@ -444,14 +486,14 @@
       <div class="tour" style="--n:6" data-tour>
         <div class="tour-stick">
           <div class="tour-copy">
-            <p class="tour-kicker">Inside the app</p>
+            <p class="tour-kicker" data-he="בתוך האפליקציה">Inside the app</p>
             <ol class="tour-steps"><i class="tour-bar"></i>
-          <li><strong>Today</strong><span><i>Your day in time blocks. Mark each one done, partial or missed, and the stats stay honest.</i></span></li>
-          <li><strong>Checklist</strong><span><i>Homework step by step, with the hours spread out before the deadline.</i></span></li>
-          <li><strong>Week</strong><span><i>The whole week at a glance, synced both ways with Google Calendar.</i></span></li>
-          <li><strong>Habits</strong><span><i>Habits with weekly targets, placed on spread-out days at your preferred time.</i></span></li>
-          <li><strong>Streaks</strong><span><i>Days without a bad habit. Slip once and the streak restarts, but your record stays.</i></span></li>
-          <li><strong>Review</strong><span><i>An honest weekly review: how much of the plan you kept, and your hours by area.</i></span></li>
+          <li><strong data-he="היום">Today</strong><span><i data-he="היום שלך בבלוקים של זמן. כל בלוק מסומן כבוצע, חלקי או פוספס, והסטטיסטיקה נשארת כנה.">Your day in time blocks. Mark each one done, partial or missed, and the stats stay honest.</i></span></li>
+          <li><strong data-he="צ׳קליסט">Checklist</strong><span><i data-he="תרגילי בית שלב אחרי שלב, עם השעות מפוזרות לפני הדדליין.">Homework step by step, with the hours spread out before the deadline.</i></span></li>
+          <li><strong data-he="שבוע">Week</strong><span><i data-he="כל השבוע במבט אחד, בסנכרון דו-כיווני עם יומן Google.">The whole week at a glance, synced both ways with Google Calendar.</i></span></li>
+          <li><strong data-he="הרגלים">Habits</strong><span><i data-he="הרגלים עם יעד שבועי, בימים מפוזרים ובשעה המועדפת עליך.">Habits with weekly targets, placed on spread-out days at your preferred time.</i></span></li>
+          <li><strong data-he="רצפים">Streaks</strong><span><i data-he="ימים בלי הרגל רע. מעדת? הרצף מתחיל מחדש, והשיא נשמר.">Days without a bad habit. Slip once and the streak restarts, but your record stays.</i></span></li>
+          <li><strong data-he="סיכום">Review</strong><span><i data-he="סיכום שבועי כנה: כמה מהתכנון באמת קרה, ושעות לפי תחום.">An honest weekly review: how much of the plan you kept, and your hours by area.</i></span></li>
             </ol>
           </div>
           <div class="phone-stage"><div class="phone"><i class="phone-island"></i><div class="phone-screen">
@@ -464,6 +506,14 @@
           </div></div></div>
         </div>
       </div>
+      <div class="cta">
+        <p class="cta-line" data-he="אהבתם? בואו נדבר.">Liked it? Let's talk.</p>
+        <div class="p-links">
+          <a class="go" href="mailto:nadav167@gmail.com">nadav167@gmail.com</a>
+          <a href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
+          <a href="#contact" data-he="כל הדרכים ליצור קשר">All the ways to reach me</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -473,24 +523,24 @@
       <div class="p-head">
         <img src="img/force.png" alt="" width="76" height="76">
         <h2 id="p2">Force</h2>
-        <span class="tag">Live</span>
+        <span class="tag" data-he="באוויר">Live</span>
       </div>
       <div class="screen" data-trailer="force"></div>
       <div class="p-body">
         <div>
-          <p class="lede">A gym app with a treadmill log and a three-day full-body program that sets your next weights for you.</p>
+          <p class="lede" data-he="אפליקציה לחדר הכושר: יומן הליכות על ההליכון ותוכנית גוף מלא לשלושה ימים, שקובעת לבד את המשקלים הבאים.">A gym app with a treadmill log and a three-day full-body program that sets your next weights for you.</p>
           <div class="p-links">
-            <a class="go" href="https://force-il.vercel.app">Open the app</a>
-            <a href="https://github.com/Nadav167/force">Code on GitHub</a>
+            <a class="go" href="https://force-il.vercel.app" data-he="לפתיחת האפליקציה">Open the app</a>
+            <a href="https://github.com/Nadav167/force" data-he="הקוד ב-GitHub">Code on GitHub</a>
           </div>
         </div>
         <div>
           <ul class="points">
-            <li><strong>Cardio:</strong> calories from the ACSM walking formula and your body weight, with a weekly ring, trend charts and a consistency map.</li>
-            <li><strong>Weights:</strong> a set checklist with a rest timer, targets that move up on their own (double progression), and an illustration and video for every machine.</li>
-            <li><strong>Your log on every device:</strong> Firebase sign-in and sync, in a single-file app that installs to the home screen.</li>
+            <li data-he="&lt;strong&gt;אירובי:&lt;/strong&gt; קלוריות לפי נוסחת ההליכה של ACSM ומשקל הגוף, עם חוגה שבועית, גרפי מגמה ומפת עקביות."><strong>Cardio:</strong> calories from the ACSM walking formula and your body weight, with a weekly ring, trend charts and a consistency map.</li>
+            <li data-he="&lt;strong&gt;משקולות:&lt;/strong&gt; רשימת סטים עם טיימר מנוחה, יעדים שעולים לבד (double progression), ואיור וסרטון לכל מכונה."><strong>Weights:</strong> a set checklist with a rest timer, targets that move up on their own (double progression), and an illustration and video for every machine.</li>
+            <li data-he="&lt;strong&gt;היומן בכל מכשיר:&lt;/strong&gt; התחברות וסנכרון עם Firebase, באפליקציה של קובץ אחד שמותקנת למסך הבית."><strong>Your log on every device:</strong> Firebase sign-in and sync, in a single-file app that installs to the home screen.</li>
           </ul>
-          <ul class="stack" aria-label="Built with">
+          <ul class="stack" aria-label="Built with" data-he-aria="נבנה עם">
             <li>JavaScript</li><li>PWA</li><li>Firebase Auth</li><li>Firestore</li><li>SVG charts</li>
           </ul>
         </div>
@@ -498,11 +548,11 @@
       <div class="tour" style="--n:3" data-tour>
         <div class="tour-stick">
           <div class="tour-copy">
-            <p class="tour-kicker">Inside the app</p>
+            <p class="tour-kicker" data-he="בתוך האפליקציה">Inside the app</p>
             <ol class="tour-steps"><i class="tour-bar"></i>
-          <li><strong>Cardio</strong><span><i>Every treadmill walk, with calories from your real body weight and a weekly ring.</i></span></li>
-          <li><strong>Weights</strong><span><i>Three full-body workouts a week, with targets that go up once you hit all your reps.</i></span></li>
-          <li><strong>Workout</strong><span><i>Check off every set while the rest timer runs, with a how-to for every machine.</i></span></li>
+          <li><strong data-he="אירובי">Cardio</strong><span><i data-he="כל הליכה על ההליכון, עם קלוריות לפי משקל הגוף שלך וחוגה שבועית.">Every treadmill walk, with calories from your real body weight and a weekly ring.</i></span></li>
+          <li><strong data-he="משקולות">Weights</strong><span><i data-he="שלושה אימוני גוף מלא בשבוע, עם יעדים שעולים כשעומדים בכל החזרות.">Three full-body workouts a week, with targets that go up once you hit all your reps.</i></span></li>
+          <li><strong data-he="אימון">Workout</strong><span><i data-he="מסמנים כל סט בזמן שטיימר המנוחה רץ, עם הסבר לכל מכונה.">Check off every set while the rest timer runs, with a how-to for every machine.</i></span></li>
             </ol>
           </div>
           <div class="phone-stage"><div class="phone"><i class="phone-island"></i><div class="phone-screen">
@@ -510,6 +560,14 @@
             <img src="img/tour/force-weights.webp" alt="Force: the Weights screen" width="585" height="1312" loading="lazy" decoding="async">
             <img src="img/tour/force-workout.webp" alt="Force: the Workout screen" width="585" height="1312" loading="lazy" decoding="async">
           </div></div></div>
+        </div>
+      </div>
+      <div class="cta">
+        <p class="cta-line" data-he="אהבתם? בואו נדבר.">Liked it? Let's talk.</p>
+        <div class="p-links">
+          <a class="go" href="mailto:nadav167@gmail.com">nadav167@gmail.com</a>
+          <a href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
+          <a href="#contact" data-he="כל הדרכים ליצור קשר">All the ways to reach me</a>
         </div>
       </div>
     </div>
@@ -521,26 +579,34 @@
       <div class="p-head">
         <img src="img/pitron-shetach.png" alt="" width="76" height="76">
         <h2 id="p3">Pitron Shetach<span class="he" lang="he">פתרון שטח</span></h2>
-        <span class="tag">Live</span>
+        <span class="tag" data-he="באוויר">Live</span>
       </div>
       <div class="screen" data-trailer="pitron"></div>
       <div class="p-body">
         <div>
-          <p class="lede">Camping sites and night camps in Israel, about 400 of them on one map, with an AI travel guide that plans your trip around them.</p>
+          <p class="lede" data-he="אתרי קמפינג וחניוני לילה בישראל, כ-400 על מפה אחת, עם מדריך טיולים מבוסס AI שמתכנן את הטיול סביבם.">Camping sites and night camps in Israel, about 400 of them on one map, with an AI travel guide that plans your trip around them.</p>
           <div class="p-links">
-            <a class="go" href="https://pitaron-shetach.vercel.app">Open the site</a>
-            <a href="https://github.com/Nadav167/Pitaron-Shetach">Code on GitHub</a>
+            <a class="go" href="https://pitaron-shetach.vercel.app" data-he="לפתיחת האתר">Open the site</a>
+            <a href="https://github.com/Nadav167/Pitaron-Shetach" data-he="הקוד ב-GitHub">Code on GitHub</a>
           </div>
         </div>
         <div>
           <ul class="points">
-            <li><strong>One codebase</strong> for the website, iPhone and Android, in Hebrew (right-to-left) and English.</li>
-            <li><strong>Data collection</strong> from OpenStreetMap and public listings, with de-duplication, translation and photos.</li>
-            <li><strong>AI travel guide</strong> that finds nearby places, saves itineraries to your account and exports them to PDF.</li>
+            <li data-he="&lt;strong&gt;קוד אחד&lt;/strong&gt; לאתר, לאייפון ולאנדרואיד, בעברית ובאנגלית."><strong>One codebase</strong> for the website, iPhone and Android, in Hebrew (right-to-left) and English.</li>
+            <li data-he="&lt;strong&gt;איסוף נתונים&lt;/strong&gt; מ-OpenStreetMap וממאגרים ציבוריים, עם הסרת כפילויות, תרגום ותמונות."><strong>Data collection</strong> from OpenStreetMap and public listings, with de-duplication, translation and photos.</li>
+            <li data-he="&lt;strong&gt;מדריך טיולים מבוסס AI&lt;/strong&gt; שמוצא מקומות בסביבה, שומר מסלולים בחשבון ומייצא אותם ל-PDF."><strong>AI travel guide</strong> that finds nearby places, saves itineraries to your account and exports them to PDF.</li>
           </ul>
-          <ul class="stack" aria-label="Built with">
+          <ul class="stack" aria-label="Built with" data-he-aria="נבנה עם">
             <li>TypeScript</li><li>React Native (Expo)</li><li>Node.js</li><li>PostgreSQL + PostGIS</li><li>Leaflet</li><li>Claude API</li>
           </ul>
+        </div>
+      </div>
+      <div class="cta">
+        <p class="cta-line" data-he="אהבתם? בואו נדבר.">Liked it? Let's talk.</p>
+        <div class="p-links">
+          <a class="go" href="mailto:nadav167@gmail.com">nadav167@gmail.com</a>
+          <a href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
+          <a href="#contact" data-he="כל הדרכים ליצור קשר">All the ways to reach me</a>
         </div>
       </div>
     </div>
@@ -552,26 +618,34 @@
       <div class="p-head">
         <img src="img/ma-roim.png" alt="" width="76" height="76">
         <h2 id="p4">Ma Roim<span class="he" lang="he">מה רואים</span></h2>
-        <span class="tag">Live</span>
+        <span class="tag" data-he="באוויר">Live</span>
       </div>
       <div class="screen" data-trailer="ma-roim"></div>
       <div class="p-body">
         <div>
-          <p class="lede">What to watch tonight: about 58,000 US and Israeli movies and series in Hebrew and English, with an AI that recommends from what's actually on your streaming services.</p>
+          <p class="lede" data-he="מה רואים הערב: כ-58,000 סרטים וסדרות אמריקאיים וישראליים בעברית ובאנגלית, עם AI שממליץ ממה שבאמת יש בשירותי הסטרימינג שלכם.">What to watch tonight: about 58,000 US and Israeli movies and series in Hebrew and English, with an AI that recommends from what's actually on your streaming services.</p>
           <div class="p-links">
-            <a class="go" href="https://ma-roim-site.vercel.app">Open the site</a>
-            <a href="https://github.com/Nadav167/Ma-Roim">Code on GitHub</a>
+            <a class="go" href="https://ma-roim-site.vercel.app" data-he="לפתיחת האתר">Open the site</a>
+            <a href="https://github.com/Nadav167/Ma-Roim" data-he="הקוד ב-GitHub">Code on GitHub</a>
           </div>
         </div>
         <div>
           <ul class="points">
-            <li><strong>Data pipeline</strong> in Python that merges Wikidata, IMDb, TMDB and Wikipedia, rebuilt every week by GitHub Actions.</li>
-            <li><strong>AI recommendations</strong> grounded in the catalog: the model searches the database through tools, so it can only suggest real titles.</li>
-            <li><strong>Accounts</strong> with a personal list and likes, protected by row-level security in PostgreSQL.</li>
+            <li data-he="&lt;strong&gt;צינור נתונים&lt;/strong&gt; בפייתון שמאחד את Wikidata, IMDb, TMDB וויקיפדיה, ונבנה מחדש כל שבוע ב-GitHub Actions."><strong>Data pipeline</strong> in Python that merges Wikidata, IMDb, TMDB and Wikipedia, rebuilt every week by GitHub Actions.</li>
+            <li data-he="&lt;strong&gt;המלצות AI&lt;/strong&gt; שמבוססות על הקטלוג: המודל מחפש במסד הנתונים דרך כלים, ולכן ממליץ רק על כותרים אמיתיים."><strong>AI recommendations</strong> grounded in the catalog: the model searches the database through tools, so it can only suggest real titles.</li>
+            <li data-he="&lt;strong&gt;חשבונות משתמש&lt;/strong&gt; עם רשימה אישית ולייקים, מוגנים ב-row-level security ב-PostgreSQL."><strong>Accounts</strong> with a personal list and likes, protected by row-level security in PostgreSQL.</li>
           </ul>
-          <ul class="stack" aria-label="Built with">
+          <ul class="stack" aria-label="Built with" data-he-aria="נבנה עם">
             <li>Python</li><li>JavaScript</li><li>PostgreSQL (Supabase)</li><li>GitHub Actions</li><li>Vercel</li><li>Claude API</li>
           </ul>
+        </div>
+      </div>
+      <div class="cta">
+        <p class="cta-line" data-he="אהבתם? בואו נדבר.">Liked it? Let's talk.</p>
+        <div class="p-links">
+          <a class="go" href="mailto:nadav167@gmail.com">nadav167@gmail.com</a>
+          <a href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
+          <a href="#contact" data-he="כל הדרכים ליצור קשר">All the ways to reach me</a>
         </div>
       </div>
     </div>
@@ -583,24 +657,32 @@
       <div class="p-head">
         <img src="img/boredgames.png" alt="" width="76" height="76">
         <h2 id="p5">BoredGames</h2>
-        <span class="tag">Coming soon</span>
+        <span class="tag" data-he="בקרוב">Coming soon</span>
       </div>
       <div class="p-body">
         <div>
-          <p class="lede">Card and board games to play with friends or against bots, as an app you install on your phone.</p>
+          <p class="lede" data-he="משחקי קלפים ולוח עם חברים או נגד בוטים, באפליקציה שמתקינים בטלפון.">Card and board games to play with friends or against bots, as an app you install on your phone.</p>
           <div class="p-links">
-            <a class="go" href="https://boredgames-il.vercel.app">Try it</a>
-            <a href="https://github.com/Nadav167/BoredGames">Code on GitHub</a>
+            <a class="go" href="https://boredgames-il.vercel.app" data-he="לנסות">Try it</a>
+            <a href="https://github.com/Nadav167/BoredGames" data-he="הקוד ב-GitHub">Code on GitHub</a>
           </div>
         </div>
         <div>
           <ul class="points">
-            <li><strong>Real-time multiplayer</strong> with friends, invites and online status, synced through Firebase.</li>
-            <li><strong>More games</strong> are on the way.</li>
+            <li data-he="&lt;strong&gt;משחק בזמן אמת&lt;/strong&gt; עם חברים, הזמנות וסטטוס מחובר, בסנכרון דרך Firebase."><strong>Real-time multiplayer</strong> with friends, invites and online status, synced through Firebase.</li>
+            <li data-he="&lt;strong&gt;עוד משחקים&lt;/strong&gt; בדרך."><strong>More games</strong> are on the way.</li>
           </ul>
-          <ul class="stack" aria-label="Built with">
+          <ul class="stack" aria-label="Built with" data-he-aria="נבנה עם">
             <li>JavaScript</li><li>Firebase Realtime Database</li><li>Firebase Auth</li><li>PWA</li>
           </ul>
+        </div>
+      </div>
+      <div class="cta">
+        <p class="cta-line" data-he="אהבתם? בואו נדבר.">Liked it? Let's talk.</p>
+        <div class="p-links">
+          <a class="go" href="mailto:nadav167@gmail.com">nadav167@gmail.com</a>
+          <a href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
+          <a href="#contact" data-he="כל הדרכים ליצור קשר">All the ways to reach me</a>
         </div>
       </div>
     </div>
@@ -609,16 +691,16 @@
   <section class="project contact-app" id="contact" aria-labelledby="pc" tabindex="-1">
     <div class="wrap">
   <div class="contact">
-    <h2 id="pc">Let's talk</h2>
-    <p>I'm looking for a student position in central or northern Israel, 2–3 days a week. The quickest way to reach me is email or phone.</p>
+    <h2 id="pc" data-he="בואו נדבר">Let's talk</h2>
+    <p data-he="אני מחפש משרת סטודנט במרכז או בצפון, 2–3 ימים בשבוע. הכי מהר להשיג אותי במייל או בטלפון.">I'm looking for a student position in central or northern Israel, 2–3 days a week. The quickest way to reach me is email or phone.</p>
     <div class="actions">
       <a class="btn solid" href="mailto:nadav167@gmail.com">nadav167@gmail.com</a>
       <a class="btn" href="tel:+972504217070">050-4217070</a>
       <a class="btn" href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
-      <a class="btn" href="Nadav_Cohen_CV.pdf">Download CV</a>
+      <a class="btn" href="Nadav_Cohen_CV.pdf" data-he="להורדת קורות חיים">Download CV</a>
     </div>
   </div>
-  <footer>Nadav Cohen, Haifa, Israel</footer>
+  <footer data-he="נדב כהן, חיפה">Nadav Cohen, Haifa, Israel</footer>
     </div>
   </section>
 
@@ -626,10 +708,29 @@
 
 
 <div class="glow" aria-hidden="true"></div>
-<a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
+<a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-he="בית">Home</span></a>
 <nav class="dock minidock" id="minidock" aria-label="Jump to a project"></nav>
 
 <script>
+
+  // ---------- language: swap in the Hebrew text before anything else reads the page ----------
+  const LANG = document.documentElement.lang === 'he' ? 'he' : 'en';
+  if (LANG === 'he') {
+    document.querySelectorAll('[data-he]').forEach(el => { el.innerHTML = el.dataset.he; });
+    document.querySelectorAll('[data-he-aria]').forEach(el => el.setAttribute('aria-label', el.dataset.heAria));
+    document.title = 'נדב כהן – סטודנט להנדסת תוכנה';
+  }
+  const sw = document.querySelector('.lang-switch');
+  sw.textContent = LANG === 'he' ? 'English' : 'עברית';
+  sw.lang = LANG === 'he' ? 'en' : 'he';
+  sw.addEventListener('click', e => {
+    e.preventDefault();
+    const next = LANG === 'he' ? 'en' : 'he';
+    try { localStorage.setItem('lang', next); } catch (_) {}
+    location.href = location.pathname + '?lang=' + next + location.hash;
+  });
+  document.documentElement.classList.remove('i18n-pending');
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
   root.classList.add('apps');
@@ -647,7 +748,7 @@
 
   // ---------- the small dock: the same apps, plus a way home ----------
   const mini = document.getElementById('minidock');
-  mini.innerHTML = `<a class="home-btn" href="#" aria-label="Home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg></a>` + dock.innerHTML;
+  mini.innerHTML = `<a class="home-btn" href="#" aria-label="${LANG === 'he' ? 'בית' : 'Home'}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg></a>` + dock.innerHTML;
   mini.querySelectorAll('span').forEach(s => s.classList.add('sr'));
   mini.querySelectorAll('img').forEach(i => { i.width = 44; i.height = 44; });
   const iconFor = (where, id) => where.querySelector(`a[href="#${id}"] img`);
@@ -795,7 +896,7 @@
 
     const empty = () => {
       box.querySelector('.lang')?.remove();
-      frame.innerHTML = `<div class="placeholder"><p>Trailer coming soon.<br><a href="${t.site}">See it live instead</a></p></div>`;
+      frame.innerHTML = LANG === 'he' ? `<div class="placeholder"><p>הטריילר בדרך.<br><a href="${t.site}">אפשר לראות את האתר עצמו</a></p></div>` : `<div class="placeholder"><p>Trailer coming soon.<br><a href="${t.site}">See it live instead</a></p></div>`;
     };
     if (!langs.length) { empty(); return; }
 
@@ -811,7 +912,7 @@
     const sound = document.createElement('button');
     sound.type = 'button';
     sound.className = 'sound';
-    sound.innerHTML = ICON_SOUND + 'Watch with sound';
+    sound.innerHTML = ICON_SOUND + (LANG === 'he' ? 'צפייה עם סאונד' : 'Watch with sound');
     sound.onclick = () => {
       video.dataset.touched = '1';
       video.muted = false; video.loop = false; video.currentTime = 0;
@@ -841,8 +942,8 @@
       b.onclick = () => show(l);
       bar.appendChild(b);
     });
-    if (langs.length > 1) box.appendChild(bar);
-    show('en');
+    // the trailer follows the language of the site
+    show(t[LANG] ? LANG : langs[0]);
     if (watcher) watcher.observe(video);
   });
 
@@ -863,7 +964,8 @@
         if (r.bottom < -vh || r.top > vh * 2) return;
         const n = T.imgs.length;
         const run = Math.max(1, T.el.offsetHeight - vh);
-        const f = reduce ? 0 : cl(-r.top / run) * n;                  // 0..n across the pinned stretch
+        // 0..n-1 across the pinned stretch, with a short hold on the last screen at the end
+        const f = reduce ? 0 : cl(-r.top / Math.max(1, run - vh * 0.2)) * (n - 1);
         const k = Math.min(n - 1, Math.floor(f));
         // hold each screen most of its stretch, then swipe to the next one
         const pos = k + (k < n - 1 ? sm(cl((f - k - 0.62) / 0.38)) : 0);

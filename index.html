@@ -229,6 +229,73 @@
     .hero { position: relative; height: auto; min-height: 100svh; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
+
+  /* ---------- inside the app: a phone that changes screens as you scroll ---------- */
+  .tour { position: relative; height: calc(var(--n) * 70vh + 100svh); margin-top: 72px; }
+  .tour-stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 520px) auto; justify-content: center; align-items: center; gap: clamp(32px, 6vw, 96px); }
+  .tour-kicker { font: 700 14px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 0 0 22px; }
+  .tour-steps { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; }
+  .tour-steps::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--rule); }
+  .tour-bar { position: absolute; left: 0; top: 6px; width: 2px; border-radius: 2px; background: var(--fg); height: 0; }
+  .tour-steps li { padding: 12px 0; opacity: .38; transition: opacity .35s; }
+  .tour-steps li.on { opacity: 1; }
+  .tour-steps strong { display: block; font: 700 clamp(26px, 3.2vw, 44px)/1.05 var(--display); letter-spacing: -.04em; }
+  .tour-steps span { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); color: var(--soft); font-size: 17px; line-height: 1.5; max-width: 36ch; }
+  .tour-steps span > i { font-style: normal; overflow: hidden; }
+  .tour-steps li.on span { grid-template-rows: 1fr; }
+  .tour-steps li.on span > i { padding-top: 8px; }
+  .phone-stage { perspective: 1400px; }
+  .phone {
+    --pw: min(330px, calc(78svh * .462));
+    position: relative; width: var(--pw); aspect-ratio: 390 / 844; border-radius: calc(var(--pw) * .16);
+    padding: calc(var(--pw) * .035); background: #111214;
+    box-shadow: inset 0 0 0 2px #3a3c42, inset 0 0 0 5px #17181b, 0 50px 90px -30px rgb(0 0 0 / .55), 0 18px 30px -18px rgb(0 0 0 / .5);
+    transform-style: preserve-3d; will-change: transform;
+  }
+  .phone-screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--pw) * .13); overflow: hidden; background: #000; }
+  .phone-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; will-change: transform, opacity; }
+  .phone-screen img:not(:first-child) { opacity: 0; }
+  .phone-island { position: absolute; z-index: 2; left: 50%; top: calc(var(--pw) * .055); width: 30%; height: calc(var(--pw) * .085); transform: translateX(-50%); background: #000; border-radius: 99px; }
+  .phone::after { content: ""; position: absolute; inset: calc(var(--pw) * .035); border-radius: calc(var(--pw) * .13); pointer-events: none;
+    background: linear-gradient(115deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / 0) 32%); }
+  @media (max-width: 900px) {
+    .tour { height: calc(var(--n) * 80vh + 100svh); margin-top: 48px; }
+    .tour-stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; justify-items: center; align-items: start; gap: 18px; padding: 18px 0 92px; }
+    .phone-stage { grid-row: 2; align-self: center; }
+    .phone { --pw: min(300px, calc((100svh - 300px) * .462)); }
+    .tour-copy { grid-row: 1; width: 100%; text-align: center; }
+    .tour-kicker { margin-bottom: 8px; }
+    .tour-steps { padding: 0; min-height: 118px; }
+    .tour-steps::before, .tour-bar { display: none; }
+    .tour-steps li { position: absolute; inset: 0 0 auto; padding: 0; opacity: 0; }
+    .tour-steps li.on { opacity: 1; }
+    .tour-steps strong { font-size: 30px; }
+    .tour-steps span { margin: 0 auto; font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tour { height: auto; } .tour-stick { position: relative; height: auto; padding: 40px 0; } }
+
+  /* ---------- every app opens from the small dock as you reach it ---------- */
+  .launch2 { position: fixed; z-index: 30; left: 0; top: 0; pointer-events: none; display: none; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .5); }
+  .launch2 img { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 23%; }
+  .project > .wrap { will-change: transform, filter, opacity; transform-origin: 50% 0; }
+
+  /* ---------- a giant name behind each app, that breaks into letters as you scroll ---------- */
+  .project { position: relative; overflow: clip; }
+  .project > .wrap { position: relative; z-index: 1; }
+  .bigname { position: relative; z-index: 0; height: clamp(120px, 21vw, 300px); margin: -40px 0 -2vw; pointer-events: none;
+    font: 800 clamp(120px, 23vw, 340px)/1 var(--display); letter-spacing: -0.06em; white-space: nowrap; color: var(--fg); }
+  .bigname > span { display: inline-block; will-change: transform; }
+  .bigname > span > b { display: inline-block; font-weight: inherit; opacity: .13; will-change: transform, opacity; }
+  /* the summary lights up word by word */
+  .lede .w { opacity: .22; transition: opacity .25s linear; }
+  .lede .w.lit { opacity: 1; }
+  /* a soft light in each app's accent color that drifts with the page */
+  .glow { position: fixed; z-index: 1; inset: -20vmax; pointer-events: none; opacity: 0; transition: opacity .6s;
+    background: radial-gradient(40vmax 40vmax at var(--gx, 30%) var(--gy, 30%), var(--gc, transparent), transparent 70%),
+                radial-gradient(36vmax 36vmax at var(--hx, 70%) var(--hy, 80%), var(--hc, transparent), transparent 70%); }
+  .glow.on { opacity: 1; }
+  .glow { transition: opacity .6s, --gc .8s; }
+  @media (max-width: 560px) { .bigname { margin-top: -20px; } }
 </style>
 </head>
 <body>
@@ -280,6 +347,7 @@
 <main id="projects">
 
   <section class="project momentum" id="momentum" aria-labelledby="p1">
+    <div class="bigname" aria-hidden="true"><span><b>M</b><b>O</b><b>M</b><b>E</b><b>N</b><b>T</b><b>U</b><b>M</b></span></div>
     <div class="wrap">
       <div class="p-head">
         <img src="img/momentum.png" alt="" width="76" height="76">
@@ -306,10 +374,34 @@
           </ul>
         </div>
       </div>
+      <div class="tour" style="--n:6" data-tour>
+        <div class="tour-stick">
+          <div class="tour-copy">
+            <p class="tour-kicker">Inside the app</p>
+            <ol class="tour-steps"><i class="tour-bar"></i>
+          <li><strong>Today</strong><span><i>Your day in time blocks. Mark each one done, partial or missed, and the stats stay honest.</i></span></li>
+          <li><strong>Checklist</strong><span><i>Homework step by step, with the hours spread out before the deadline.</i></span></li>
+          <li><strong>Week</strong><span><i>The whole week at a glance, synced both ways with Google Calendar.</i></span></li>
+          <li><strong>Habits</strong><span><i>Habits with weekly targets, placed on spread-out days at your preferred time.</i></span></li>
+          <li><strong>Streaks</strong><span><i>Days without a bad habit. Slip once and the streak restarts, but your record stays.</i></span></li>
+          <li><strong>Review</strong><span><i>An honest weekly review: how much of the plan you kept, and your hours by area.</i></span></li>
+            </ol>
+          </div>
+          <div class="phone-stage"><div class="phone"><i class="phone-island"></i><div class="phone-screen">
+            <img src="img/tour/momentum-today.webp" alt="Momentum: the Today screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/momentum-checklist.webp" alt="Momentum: the Checklist screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/momentum-week.webp" alt="Momentum: the Week screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/momentum-habits.webp" alt="Momentum: the Habits screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/momentum-streaks.webp" alt="Momentum: the Streaks screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/momentum-review.webp" alt="Momentum: the Review screen" width="585" height="1312" loading="lazy" decoding="async">
+          </div></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="project force" id="force" aria-labelledby="p2">
+    <div class="bigname" aria-hidden="true"><span><b>F</b><b>O</b><b>R</b><b>C</b><b>E</b></span></div>
     <div class="wrap">
       <div class="p-head">
         <img src="img/force.png" alt="" width="76" height="76">
@@ -336,10 +428,28 @@
           </ul>
         </div>
       </div>
+      <div class="tour" style="--n:3" data-tour>
+        <div class="tour-stick">
+          <div class="tour-copy">
+            <p class="tour-kicker">Inside the app</p>
+            <ol class="tour-steps"><i class="tour-bar"></i>
+          <li><strong>Cardio</strong><span><i>Every treadmill walk, with calories from your real body weight and a weekly ring.</i></span></li>
+          <li><strong>Weights</strong><span><i>Three full-body workouts a week, with targets that go up once you hit all your reps.</i></span></li>
+          <li><strong>Workout</strong><span><i>Check off every set while the rest timer runs, with a how-to for every machine.</i></span></li>
+            </ol>
+          </div>
+          <div class="phone-stage"><div class="phone"><i class="phone-island"></i><div class="phone-screen">
+            <img src="img/tour/force-cardio.webp" alt="Force: the Cardio screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/force-weights.webp" alt="Force: the Weights screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/force-workout.webp" alt="Force: the Workout screen" width="585" height="1312" loading="lazy" decoding="async">
+          </div></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="project pitron" id="pitron" aria-labelledby="p3">
+    <div class="bigname" aria-hidden="true"><span><b>P</b><b>I</b><b>T</b><b>R</b><b>O</b><b>N</b></span></div>
     <div class="wrap">
       <div class="p-head">
         <img src="img/pitron-shetach.png" alt="" width="76" height="76">
@@ -370,6 +480,7 @@
   </section>
 
   <section class="project ma-roim" id="ma-roim" aria-labelledby="p4">
+    <div class="bigname" aria-hidden="true"><span><b>M</b><b>A</b><b>&nbsp;</b><b>R</b><b>O</b><b>I</b><b>M</b></span></div>
     <div class="wrap">
       <div class="p-head">
         <img src="img/ma-roim.png" alt="" width="76" height="76">
@@ -400,6 +511,7 @@
   </section>
 
   <section class="project bored" id="bored" aria-labelledby="p5">
+    <div class="bigname" aria-hidden="true"><span><b>B</b><b>O</b><b>R</b><b>E</b><b>D</b><b>G</b><b>A</b><b>M</b><b>E</b><b>S</b></span></div>
     <div class="wrap">
       <div class="p-head">
         <img src="img/boredgames.png" alt="" width="76" height="76">
@@ -443,6 +555,8 @@
   <footer>Nadav Cohen, Haifa, Israel</footer>
 </div>
 
+<div class="launch2" aria-hidden="true"><img src="img/force.png" alt=""></div>
+<div class="glow" aria-hidden="true"></div>
 <nav class="dock minidock" id="minidock" aria-label="Jump to a project"></nav>
 
 <script>
@@ -616,6 +730,157 @@
     show('en');
     if (watcher) watcher.observe(video);
   });
+
+  // ---------- inside the app: the phone follows the scroll, one screen at a time ----------
+  (() => {
+    const tours = [...document.querySelectorAll('[data-tour]')].map(el => ({
+      el, phone: el.querySelector('.phone'), imgs: [...el.querySelectorAll('.phone-screen img')],
+      steps: [...el.querySelectorAll('.tour-steps li')], bar: el.querySelector('.tour-bar'), on: -1,
+    }));
+    const sm = t => t * t * (3 - 2 * t), cl = t => Math.min(1, Math.max(0, t));
+    let q = false;
+    function step() {
+      q = false;
+      const vh = innerHeight;
+      tours.forEach(T => {
+        const r = T.el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) return;
+        const n = T.imgs.length;
+        const run = Math.max(1, T.el.offsetHeight - vh);
+        const f = reduce ? 0 : cl(-r.top / run) * n;                  // 0..n across the pinned stretch
+        const k = Math.min(n - 1, Math.floor(f));
+        // hold each screen most of its stretch, then swipe to the next one
+        const pos = k + (k < n - 1 ? sm(cl((f - k - 0.62) / 0.38)) : 0);
+        T.imgs.forEach((img, i) => {
+          const d = i - pos;
+          const y = Math.max(-1, Math.min(1, d)) * 100;
+          img.style.transform = `translateY(${y}%) scale(${1 - Math.min(1, Math.abs(d)) * 0.06})`;
+          img.style.opacity = Math.abs(d) >= 1 ? 0 : 1;
+        });
+        // the phone turns to face you as it arrives, and leans back a little as it leaves
+        const enter = cl(1 - r.top / vh), leave = cl((-r.top - run) / vh);
+        const e = sm(enter);
+        T.phone.style.transform = `translateY(${(1 - e) * 22}%) rotateX(${(1 - e) * 22 - leave * 10}deg) rotateY(${(1 - e) * -18}deg) rotateZ(${(1 - e) * 4}deg)`;
+        const now = Math.round(pos);
+        if (now !== T.on) { T.on = now; T.steps.forEach((li, i) => li.classList.toggle('on', i === now)); }
+        if (T.bar) {
+          const li = T.steps[now];
+          T.bar.style.height = (li.offsetTop + li.offsetHeight - 6) + 'px';
+        }
+      });
+    }
+    const go = () => { if (!q) { q = true; requestAnimationFrame(step); } };
+    addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); step();
+    addEventListener('load', go);
+  })();
+
+  // ---------- every app after Momentum opens from its icon in the small dock ----------
+  (() => {
+    if (reduce) return;
+    const L = document.querySelector('.launch2'), G = L.querySelector('img');
+    const wraps = projects.map(p => p.querySelector('.wrap'));
+    const sm = t => t * t * (3 - 2 * t), cl = t => Math.min(1, Math.max(0, t));
+    let q = false, shown = -1;
+    function step() {
+      q = false;
+      const vh = innerHeight, vw = innerWidth;
+      const icons = [...mini.querySelectorAll('img')];
+      let active = -1, a = 0;
+      wraps.forEach((w, k) => { w.style.transform = w.style.filter = ''; if (k > 0) w.style.opacity = ''; });
+      for (let k = 1; k < projects.length; k++) {
+        const top = projects[k].getBoundingClientRect().top;
+        const s = (vh * 0.95 - top) / (vh * 0.95);               // 0 as the app comes up, 1 when it fills the screen
+        if (s <= 0 || s >= 1.22) continue;
+        active = k; a = s;
+        // the app you're leaving sinks back, the one you're opening waits under the icon
+        const e = sm(cl(s)), w = wraps[k - 1];
+        w.style.transform = `scale(${1 - 0.07 * e})`;
+        w.style.filter = `blur(${(5 * e).toFixed(2)}px)`;
+        w.style.opacity = 1 - 0.6 * e;
+        wraps[k].style.opacity = sm(cl((s - 0.98) / 0.2));
+      }
+      icons.forEach((im, k) => { im.style.visibility = (k === active && a < 1) ? 'hidden' : ''; });
+      if (active < 0) { L.style.display = 'none'; shown = -1; return; }
+      if (shown !== active) {
+        shown = active;
+        L.style.background = colorOf(projects[active]);
+        G.src = icons[active].src;
+      }
+      const r = icons[active].getBoundingClientRect();
+      const e = sm(cl(a));
+      L.style.display = 'block';
+      L.style.transform = `translate(${r.left * (1 - e)}px, ${r.top * (1 - e)}px)`;
+      L.style.width = (r.width + (vw - r.width) * e) + 'px';
+      L.style.height = (r.height + (vh - r.height) * e) + 'px';
+      L.style.borderRadius = (r.width * 0.23 * (1 - e)) + 'px';
+      G.style.width = (r.width * (1 + 1.4 * e)) + 'px';
+      G.style.opacity = 1 - sm(cl((a - 0.6) / 0.4));
+      L.style.opacity = 1 - sm(cl((a - 1) / 0.22));
+    }
+    const go = () => { if (!q) { q = true; requestAnimationFrame(step); } };
+    addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); step();
+  })();
+
+  // ---------- colors, a giant name that comes apart, and words that light up ----------
+  (() => {
+    if (reduce) return;
+    const sm = t => t * t * (3 - 2 * t), cl = t => Math.min(1, Math.max(0, t));
+    const glow = document.querySelector('.glow');
+    const accents = { momentum: ['#ffd2bd', '#ff9a6e'], force: ['#ff5a36', '#4a83ff'], pitron: ['#a8d8bc', '#e9c46a'], 'ma-roim': ['#ffb547', '#e4572e'], bored: ['#ffd84d', '#6b5cff'] };
+    const alpha = { momentum: .55, force: .32, pitron: .35, 'ma-roim': .28, bored: .4 };
+    const rgba = (h, a) => 'rgba(' + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',') + ',' + a + ')';
+    const names = projects.map(p => ({ box: p.querySelector('.bigname > span'), letters: [...p.querySelectorAll('.bigname b')] }));
+    // each letter gets its own speed and spin, so the word comes apart unevenly
+    names.forEach(N => N.letters.forEach((b, i) => { const r = Math.sin(i * 12.9898 + N.letters.length * 78.233) * 43758.5453; b._v = (r - Math.floor(r)) * 2 - 1; }));
+    const ledes = projects.map(p => {
+      const el = p.querySelector('.lede');
+      el.innerHTML = el.textContent.split(/(\s+)/).map(w => /\s/.test(w) ? w : `<span class="w">${w}</span>`).join('');
+      return { el, words: [...el.querySelectorAll('.w')] };
+    });
+    let q = false, glowOn = '';
+    function step() {
+      q = false;
+      const vh = innerHeight, vw = innerWidth;
+      let here = -1;
+      projects.forEach((p, k) => {
+        const r = p.getBoundingClientRect();
+        if (r.top < vh * 0.5) here = k;
+        if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
+        // a: 0 when the name sits a third of the way down the screen, negative before, positive after
+        const N = names[k], nr = N.box.parentElement.getBoundingClientRect();
+        const a = (vh * 0.32 - nr.top) / vh;
+        N.box.style.transform = `translateX(${(-a * 22 - 2).toFixed(2)}vw) scale(${(1 + Math.max(0, a) * 0.25).toFixed(3)})`;
+        N.letters.forEach((b, i) => {
+          const v = b._v, t = a < 0 ? -a : a;
+          const y = (a < 0 ? Math.abs(v) * 90 * sm(cl(t * 1.6)) : -(0.4 + Math.abs(v)) * 160 * sm(cl(t * 1.2)));
+          const rot = v * 40 * sm(cl(t * 1.4));
+          b.style.transform = `translate(${(v * 30 * sm(cl(t))).toFixed(1)}px, ${y.toFixed(1)}%) rotate(${rot.toFixed(1)}deg)`;
+          // Momentum's name waits under the opening app, like the rest of its section
+          const hold = k === 0 ? +(getComputedStyle(firstContent).opacity) : 1;
+          b.style.opacity = (0.16 * hold * (1 - sm(cl((t - 0.25) / 0.6)))).toFixed(3);
+        });
+        // the summary lights up word by word as it rises through the screen
+        const L = ledes[k], lr = L.el.getBoundingClientRect();
+        const prog = cl((vh * 0.9 - lr.top) / (vh * 0.5));
+        const lit = Math.round(prog * L.words.length);
+        L.words.forEach((w, i) => w.classList.toggle('lit', i < lit));
+      });
+      // the light follows the app you're on, and drifts with the scroll
+      const id = here >= 0 && contact.getBoundingClientRect().top > vh * 0.5 ? projects[here].id : '';
+      if (id !== glowOn) {
+        glowOn = id;
+        glow.classList.toggle('on', !!id);
+        if (id) { glow.style.setProperty('--gc', rgba(accents[id][0], alpha[id])); glow.style.setProperty('--hc', rgba(accents[id][1], alpha[id] * 0.8)); }
+      }
+      const y = scrollY / vh;
+      glow.style.setProperty('--gx', (35 + Math.sin(y * 0.9) * 25).toFixed(1) + '%');
+      glow.style.setProperty('--gy', (35 + Math.cos(y * 0.7) * 20).toFixed(1) + '%');
+      glow.style.setProperty('--hx', (65 + Math.cos(y * 0.8) * 25).toFixed(1) + '%');
+      glow.style.setProperty('--hy', (70 + Math.sin(y * 0.6) * 18).toFixed(1) + '%');
+    }
+    const go = () => { if (!q) { q = true; requestAnimationFrame(step); } };
+    addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); step();
+  })();
 </script>
 </body>
 </html>

@@ -373,6 +373,9 @@
     .intro { grid-template-columns: auto minmax(320px, 1fr); }
     .name-block { --nf: clamp(54px, min(7.4vw, 14svh), 118px); }
   }
+  /* the name and text sit in the middle of the free space, not down by the dock */
+  .intro { align-content: center; align-items: center; }
+  @media (min-width: 901px) and (min-height: 861px) { .intro { padding-bottom: 12svh; } }
 
   /* ---------- Hebrew (right to left) and English ---------- */
   html.i18n-pending body { visibility: hidden; }

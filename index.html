@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23f2f4f3' text-anchor='middle'%3ENC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Fredoka:wght@600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #e7e9ee;
@@ -369,7 +369,6 @@
   .name-block { display: flex; align-items: center; justify-content: flex-start; gap: clamp(14px, 2vw, 28px); --nf: clamp(54px, 9.4vw, 136px); }
   .name-block h1 { font-size: var(--nf); margin: 0; }
   .name-block .photo { width: calc(var(--nf) * 1.72); flex: none; border-radius: calc(var(--nf) * .28); }
-  [dir="rtl"] .name-block .photo { order: 1; }
   @media (min-width: 901px) {
     .intro { grid-template-columns: auto minmax(320px, 1fr); }
     .name-block { --nf: clamp(54px, min(7.4vw, 14svh), 118px); }
@@ -380,7 +379,8 @@
   .bigname { direction: ltr; text-align: left; }
   .top nav { align-items: center; }
   .lang-switch { font-size: 14px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; }
-  [lang="he"] .hero h1, [lang="he"] .contact h2 { font-family: var(--body); font-weight: 700; letter-spacing: -0.02em; line-height: .95; }
+  [lang="he"] .hero h1, [lang="he"] .contact h2, [lang="he"] .cta-line, [lang="he"] .tour-steps strong { font-family: Fredoka, var(--body); font-weight: 700; letter-spacing: 0; }
+  [lang="he"] .hero h1 { line-height: .9; }
   [lang="he"] .tour-steps strong { font-family: var(--body); letter-spacing: -0.01em; }
   [lang="he"] .tour-kicker { letter-spacing: .04em; }
   [lang="he"] .dock .soon::after { content: "בקרוב"; }
@@ -401,6 +401,15 @@
     #dock img { width: min(52px, calc((100vw - 92px) / 6)); }
     .minidock img, .minidock .home-btn { width: min(38px, calc((100vw - 96px) / 7)); height: auto; aspect-ratio: 1; }
   }
+
+  /* ---------- smooth, quiet scrolling inside the app pages ---------- */
+  html.apps .project { scrollbar-width: none; }
+  html.apps .project::-webkit-scrollbar { display: none; }
+  .glow { will-change: transform; transition: opacity .6s; }
+  /* the giant name may grow past the edges; that must never make the page wider */
+  .bigname { overflow-x: clip; overflow-y: visible; }
+  .back { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgb(20 20 24 / .55); }
+  html.contact-open .back { background: rgb(255 255 255 / .8); }
 </style>
 </head>
 <body>
@@ -428,9 +437,9 @@
     </div>
     <div class="about">
       <p data-he="סטודנט שנה רביעית להנדסת תוכנה בטכניון, מחפש משרת סטודנט בפיתוח תוכנה או באוטומציית QA.">I'm a fourth-year student at the Technion, looking for a student position in software development or QA automation.</p>
-      <p data-he="מחוץ ללימודים בניתי ארבעה מוצרים שעובדים באוויר: מתכנן שבועי, אפליקציה למעקב אימונים, מדריך אתרי קמפינג בישראל עם מתכנן טיולים מבוסס AI, וקטלוג סרטים וסדרות עם המלצות AI. החמישי, אפליקציית משחקי קלפים, בדרך.">Outside of my courses I've built four live products: a weekly planner, a gym tracker, a camping site guide for Israel with an AI trip planner, and a movie and TV catalog with an AI recommender. A fifth, a card-game app, is on the way.</p>
+      <p data-he="מחוץ למסגרת הלימודים בניתי ארבעה מוצרים: מתכנן שבועי, אפליקציה למעקב אימונים, מדריך אתרי קמפינג בישראל עם מתכנן טיולים מבוסס AI, וקטלוג סרטים וסדרות עם המלצות AI. החמישי, אפליקציית משחקי קלפים, בדרך.">Outside of my courses I've built four live products: a weekly planner, a gym tracker, a camping site guide for Israel with an AI trip planner, and a movie and TV catalog with an AI recommender. A fifth, a card-game app, is on the way.</p>
       <div class="actions">
-        <a class="btn solid" href="Nadav_Cohen_CV.pdf" data-he="להורדת קורות חיים">Download CV</a>
+        <a class="btn solid" href="Nadav_Cohen_CV.pdf" data-he="קורות חיים">Download CV</a>
         <a class="btn" href="https://github.com/Nadav167">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
       </div>
@@ -528,7 +537,7 @@
       <div class="screen" data-trailer="force"></div>
       <div class="p-body">
         <div>
-          <p class="lede" data-he="אפליקציה לחדר הכושר: יומן הליכות על ההליכון ותוכנית גוף מלא לשלושה ימים, שקובעת לבד את המשקלים הבאים.">A gym app with a treadmill log and a three-day full-body program that sets your next weights for you.</p>
+          <p class="lede" data-he="מאמן אישי בטלפון: תוכנית אימונים שבועית שאפשר לשנות תוך כדי, מעקב אחרי כל סט בזמן האימון, ומשקלים שעולים כשאתה מוכן.">A personal trainer in your phone: a weekly workout plan you can change on the spot, every set tracked as you go, and weights that go up when you’re ready.</p>
           <div class="p-links">
             <a class="go" href="https://force-il.vercel.app" data-he="לפתיחת האפליקציה">Open the app</a>
             <a href="https://github.com/Nadav167/force" data-he="הקוד ב-GitHub">Code on GitHub</a>
@@ -536,29 +545,31 @@
         </div>
         <div>
           <ul class="points">
-            <li data-he="&lt;strong&gt;אירובי:&lt;/strong&gt; קלוריות לפי נוסחת ההליכה של ACSM ומשקל הגוף, עם חוגה שבועית, גרפי מגמה ומפת עקביות."><strong>Cardio:</strong> calories from the ACSM walking formula and your body weight, with a weekly ring, trend charts and a consistency map.</li>
-            <li data-he="&lt;strong&gt;משקולות:&lt;/strong&gt; רשימת סטים עם טיימר מנוחה, יעדים שעולים לבד (double progression), ואיור וסרטון לכל מכונה."><strong>Weights:</strong> a set checklist with a rest timer, targets that move up on their own (double progression), and an illustration and video for every machine.</li>
-            <li data-he="&lt;strong&gt;היומן בכל מכשיר:&lt;/strong&gt; התחברות וסנכרון עם Firebase, באפליקציה של קובץ אחד שמותקנת למסך הבית."><strong>Your log on every device:</strong> Firebase sign-in and sync, in a single-file app that installs to the home screen.</li>
+            <li data-he="&lt;strong&gt;האימון שלך, בדרך שלך:&lt;/strong&gt; מחליפים תרגיל באחר לאותו שריר, מוסיפים או מורידים תרגילים באמצע אימון, ורואים מיד אם חסרה קבוצת שרירים."><strong>Your workout, your way:</strong> swap any exercise for one that works the same muscle, add or remove exercises mid-workout, and see right away if a muscle group is missing.</li>
+            <li data-he="&lt;strong&gt;ליווי לאורך כל סט:&lt;/strong&gt; מסמנים סטים תוך כדי, עם טיימר מנוחה, ספירה לאחור לפלאנק והסבר לכל מכונה, והיעדים עולים לבד כשעומדים בכל החזרות."><strong>Coaching through every set:</strong> check off sets as you go, with a rest timer, a plank countdown and a how-to for every machine; targets rise on their own once you hit all your reps.</li>
+            <li data-he="&lt;strong&gt;גם אירובי:&lt;/strong&gt; הליכות על ההליכון עם קלוריות לפי משקל הגוף, גרפי מגמה ומפת עקביות, בסנכרון בין מכשירים עם Firebase."><strong>Cardio too:</strong> treadmill walks with calories from your body weight, trend charts and a consistency map, synced across devices with Firebase.</li>
           </ul>
           <ul class="stack" aria-label="Built with" data-he-aria="נבנה עם">
             <li>JavaScript</li><li>PWA</li><li>Firebase Auth</li><li>Firestore</li><li>SVG charts</li>
           </ul>
         </div>
       </div>
-      <div class="tour" style="--n:3" data-tour>
+      <div class="tour" style="--n:4" data-tour>
         <div class="tour-stick">
           <div class="tour-copy">
             <p class="tour-kicker" data-he="בתוך האפליקציה">Inside the app</p>
             <ol class="tour-steps"><i class="tour-bar"></i>
-          <li><strong data-he="אירובי">Cardio</strong><span><i data-he="כל הליכה על ההליכון, עם קלוריות לפי משקל הגוף שלך וחוגה שבועית.">Every treadmill walk, with calories from your real body weight and a weekly ring.</i></span></li>
-          <li><strong data-he="משקולות">Weights</strong><span><i data-he="שלושה אימוני גוף מלא בשבוע, עם יעדים שעולים כשעומדים בכל החזרות.">Three full-body workouts a week, with targets that go up once you hit all your reps.</i></span></li>
-          <li><strong data-he="אימון">Workout</strong><span><i data-he="מסמנים כל סט בזמן שטיימר המנוחה רץ, עם הסבר לכל מכונה.">Check off every set while the rest timer runs, with a how-to for every machine.</i></span></li>
+          <li><strong data-he="התוכנית">Plan</strong><span><i data-he="שלושה אימוני גוף מלא בשבוע, עם כל תרגיל מתוכנן והיעד הבא נקבע בשבילך.">Three full-body workouts a week, with every exercise planned and the next target set for you.</i></span></li>
+          <li><strong data-he="אימון">Workout</strong><span><i data-he="מסמנים כל סט תוך כדי, עם טיימר מנוחה והסבר לכל מכונה.">Check off every set as you go, with a rest timer and a how-to for every machine.</i></span></li>
+          <li><strong data-he="בדרך שלך">Your way</strong><span><i data-he="המכונה תפוסה? מחליפים בלחיצה לתרגיל שעובד על אותו שריר.">Machine taken? Swap it for one that works the same muscle, in one tap.</i></span></li>
+          <li><strong data-he="אירובי">Cardio</strong><span><i data-he="כל הליכה על ההליכון, עם קלוריות לפי משקל הגוף וחוגה שבועית.">Every treadmill walk, with calories from your body weight and a weekly ring.</i></span></li>
             </ol>
           </div>
           <div class="phone-stage"><div class="phone"><i class="phone-island"></i><div class="phone-screen">
-            <img src="img/tour/force-cardio.webp" alt="Force: the Cardio screen" width="585" height="1312" loading="lazy" decoding="async">
-            <img src="img/tour/force-weights.webp" alt="Force: the Weights screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/force-weights.webp" alt="Force: the Plan screen" width="585" height="1312" loading="lazy" decoding="async">
             <img src="img/tour/force-workout.webp" alt="Force: the Workout screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/force-swap.webp" alt="Force: the Swap screen" width="585" height="1312" loading="lazy" decoding="async">
+            <img src="img/tour/force-cardio.webp" alt="Force: the Cardio screen" width="585" height="1312" loading="lazy" decoding="async">
           </div></div></div>
         </div>
       </div>
@@ -692,15 +703,13 @@
     <div class="wrap">
   <div class="contact">
     <h2 id="pc" data-he="בואו נדבר">Let's talk</h2>
-    <p data-he="אני מחפש משרת סטודנט במרכז או בצפון, 2–3 ימים בשבוע. הכי מהר להשיג אותי במייל או בטלפון.">I'm looking for a student position in central or northern Israel, 2–3 days a week. The quickest way to reach me is email or phone.</p>
     <div class="actions">
       <a class="btn solid" href="mailto:nadav167@gmail.com">nadav167@gmail.com</a>
       <a class="btn" href="tel:+972504217070">050-4217070</a>
       <a class="btn" href="https://www.linkedin.com/in/nadav-cohen-2ba1a2225">LinkedIn</a>
-      <a class="btn" href="Nadav_Cohen_CV.pdf" data-he="להורדת קורות חיים">Download CV</a>
+      <a class="btn" href="Nadav_Cohen_CV.pdf" data-he="קורות חיים">Download CV</a>
     </div>
   </div>
-  <footer data-he="נדב כהן, חיפה">Nadav Cohen, Haifa, Israel</footer>
     </div>
   </section>
 
@@ -1028,11 +1037,6 @@
         const lit = Math.round(cl((vh * 0.9 - lr.top) / (vh * 0.5)) * P.words.length);
         P.words.forEach((w, i) => w.classList.toggle('lit', i < lit));
       }
-      const y = P.v.scrollTop / vh;
-      glow.style.setProperty('--gx', (35 + Math.sin(y * 0.9) * 25).toFixed(1) + '%');
-      glow.style.setProperty('--gy', (35 + Math.cos(y * 0.7) * 20).toFixed(1) + '%');
-      glow.style.setProperty('--hx', (65 + Math.cos(y * 0.8) * 25).toFixed(1) + '%');
-      glow.style.setProperty('--hy', (70 + Math.sin(y * 0.6) * 18).toFixed(1) + '%');
     }
     const go = () => { if (!q) { q = true; requestAnimationFrame(step); } };
     document.addEventListener('scroll', go, { passive: true, capture: true });
@@ -1050,6 +1054,29 @@
       const f = now => { const t = cl((now - t0) / 1100); P.intro = -0.7 * (1 - out3(t)); step(); if (t < 1 && current === P.v) requestAnimationFrame(f); };
       requestAnimationFrame(f);
     }, true);
+  })();
+
+  // ---------- smooth wheel scrolling inside the app pages: the page glides to where the wheel sends it ----------
+  (() => {
+    if (reduce) return;
+    let el = null, target = 0, raf = 0;
+    const loop = () => {
+      if (!el || !el.classList.contains('open')) { raf = 0; return; }
+      const d = target - el.scrollTop;
+      if (Math.abs(d) < 0.6) { el.scrollTop = target; raf = 0; return; }
+      el.scrollTop += d * 0.12;
+      raf = requestAnimationFrame(loop);
+    };
+    document.addEventListener('wheel', e => {
+      const v = e.target.closest && e.target.closest('.project.open');
+      if (!v || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (v !== el || !raf) { el = v; target = v.scrollTop; }
+      const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * v.clientHeight : e.deltaY;
+      target = Math.max(0, Math.min(v.scrollHeight - v.clientHeight, target + dy));
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: false });
+    document.addEventListener('appopen', () => { raf && cancelAnimationFrame(raf); raf = 0; el = null; }, true);
   })();
 </script>
 </body>

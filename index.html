@@ -1147,8 +1147,8 @@
     const loop = () => {
       if (!el || !el.classList.contains('open')) { raf = 0; return; }
       const d = target - el.scrollTop;
-      if (Math.abs(d) < 0.6) { el.scrollTop = target; raf = 0; return; }
-      el.scrollTop += d * 0.13;
+      if (Math.abs(d) < 1.5) { el.scrollTop = target; raf = 0; return; }
+      el.scrollTop += Math.sign(d) * Math.max(1, Math.abs(d) * 0.13);   // at least a pixel, so it never stalls just short
       raf = requestAnimationFrame(loop);
     };
     // scroll positions where each screen of the tour sits in the middle of its hold
@@ -1196,6 +1196,53 @@
       if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: false });
     document.addEventListener('appopen', () => { raf && cancelAnimationFrame(raf); raf = 0; el = null; }, true);
+
+    // On a phone: one swipe inside a tour moves exactly one screen, however fast the finger flicks.
+    let tv = null, y0 = 0, gest = 0, touching = false, from = null;
+    const stopFling = (v, y) => { v.style.overflowY = 'hidden'; v.scrollTop = y; requestAnimationFrame(() => { v.style.overflowY = ''; }); };
+    document.addEventListener('touchstart', e => {
+      const v = e.target.closest && e.target.closest('.project.open');
+      if (!v || e.touches.length > 1) { tv = null; return; }
+      tv = v; y0 = e.touches[0].clientY; gest = 0; touching = true;
+      from = raf && el === v ? target : null;      // a swipe during a glide counts from where the glide was going
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!tv) return;
+      const dy = y0 - e.touches[0].clientY;
+      if (!gest) {
+        if (Math.abs(dy) < 6) return;
+        const dir = Math.sign(dy), st = stops(tv), y = from ?? tv.scrollTop;
+        const inTour = st && (dir > 0 ? y >= st.enter && y < st.S[st.S.length - 1] - 4 : y > st.S[0] + 4 && y <= st.leave);
+        gest = inTour ? dir : 2;      // 2: an ordinary scroll, left to the browser
+      }
+      if (gest !== 2 && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    const touchEnd = () => {
+      touching = false;
+      if (!tv || !gest || gest === 2) { tv = null; return; }
+      const v = tv, st = stops(v), y = from ?? v.scrollTop; tv = null;
+      if (!st) return;
+      const next = gest > 0 ? st.S.find(s => s > y + 4) : [...st.S].reverse().find(s => s < y - 4);
+      if (next === undefined) return;
+      el = v; target = Math.max(0, Math.min(v.scrollHeight - v.clientHeight, next));
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    document.addEventListener('touchend', touchEnd, { passive: true });
+    document.addEventListener('touchcancel', touchEnd, { passive: true });
+    // a fling that keeps going after the finger lifts stops at the first tour screen it reaches
+    if (matchMedia('(pointer: coarse)').matches) {
+      const lastY = new WeakMap();
+      document.addEventListener('scroll', e => {
+        const v = e.target;
+        if (!(v instanceof Element) || !v.classList.contains('project') || !v.classList.contains('open')) return;
+        const prev = lastY.get(v), y = v.scrollTop; lastY.set(v, y);
+        if (prev === undefined || touching || raf || Math.abs(y - prev) < 1) return;
+        const st = stops(v); if (!st) return;
+        const crossed = y > prev ? st.S.find(s => s > prev + 1 && s < y - 1) : [...st.S].reverse().find(s => s < prev - 1 && s > y + 1);
+        if (crossed !== undefined) { lastY.set(v, crossed); stopFling(v, crossed); }
+      }, { passive: true, capture: true });
+    }
   })();
 </script>
 </body>

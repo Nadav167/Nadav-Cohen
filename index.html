@@ -336,7 +336,10 @@
   /* ---------- my photo, as a widget on the home screen ---------- */
   .photo { margin: 0; width: clamp(150px, 15vw, 210px); aspect-ratio: 1; border-radius: 30px; overflow: hidden;
     box-shadow: 0 0 0 1px rgb(255 255 255 / .55), 0 22px 50px -20px rgb(20 24 40 / .45); animation: land .8s .15s cubic-bezier(.2,1.5,.4,1) both; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 22%; transform: scale(1.35); transform-origin: 38% 22%; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  /* the photo can't be opened on its own: no clicks, drags, long-press menu or "open image" on it */
+  .photo, .mark img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .photo img, .mark img { pointer-events: none; -webkit-user-drag: none; }
   @media (max-width: 900px) {
     .name-block { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .name-block h1 { margin-bottom: 0; }
@@ -427,7 +430,7 @@
   <div class="screen">
   <div class="wrap">
     <div class="top">
-      <a class="mark" href="#"><img src="img/nadav.jpg" alt="" width="36" height="36"><span data-he="נדב כהן">Nadav Cohen</span></a>
+      <a class="mark" href="#"><img src="img/nadav-portrait.jpg" alt="" width="36" height="36" draggable="false"><span data-he="נדב כהן">Nadav Cohen</span></a>
       <nav aria-label="Sections">
         <a class="contact-link" href="#contact" data-he="צור קשר">Contact</a>
         <a class="cv" href="Nadav_Cohen_CV.pdf" data-he="קורות חיים (PDF)">CV (PDF)</a>
@@ -438,7 +441,7 @@
   <div class="wrap intro">
     <div>
       <div class="name-block">
-        <figure class="photo"><img src="img/nadav.jpg" alt="Nadav Cohen" width="600" height="600"></figure>
+        <figure class="photo"><img src="img/nadav-portrait.jpg" alt="Nadav Cohen" width="600" height="600" draggable="false"></figure>
         <h1 data-he="נדב&lt;br&gt;כהן">Nadav<br>Cohen</h1>
       </div>
     </div>
@@ -865,7 +868,7 @@
     const r = icon ? icon.getBoundingClientRect() : { left: vw / 2 - 40, top: vh / 2 - 40, width: 80, height: 80 };
     const prev = current;
     launch.style.background = colorOf(view);
-    glyph.src = (iconFor(dock, id) || { src: 'img/nadav.jpg' }).src;
+    glyph.src = (iconFor(dock, id) || { src: 'img/nadav-portrait.jpg' }).src;
     glyph.style.opacity = 1; launch.style.opacity = 1; launch.style.display = 'block';
     if (icon) icon.style.visibility = 'hidden';
     place(r, 0, vw, vh);
@@ -899,7 +902,7 @@
     const icon = iconFor(dock, id);
     const r = icon ? icon.getBoundingClientRect() : { left: vw / 2 - 40, top: vh * 0.8, width: 80, height: 80 };
     launch.style.background = colorOf(view);
-    glyph.src = (icon || { src: 'img/nadav.jpg' }).src;
+    glyph.src = (icon || { src: 'img/nadav-portrait.jpg' }).src;
     launch.style.opacity = 1; launch.style.display = 'block'; glyph.style.opacity = 0;
     place(r, 1, vw, vh);
     pauseIn(view); view.classList.remove('open');
@@ -1244,6 +1247,11 @@
       }, { passive: true, capture: true });
     }
   })();
+</script>
+<script>
+  // no right-click / long-press menu on my photo, so it can't be opened in a new tab or full screen
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.photo, .mark')) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.photo, .mark')) e.preventDefault(); });
 </script>
 </body>
 </html>
